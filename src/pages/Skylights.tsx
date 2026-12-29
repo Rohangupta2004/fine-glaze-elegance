@@ -300,7 +300,7 @@ export default function Skylights() {
           </div>
         </div>
 
-        <div className="absolute bottom-8 right-28 flex flex-col items-center gap-2 opacity-40">
+        <div className="absolute bottom-8 right-28 hidden md:flex flex-col items-center gap-2 opacity-40">
           <span className="text-white text-[10px] uppercase tracking-[0.25em] rotate-90 mb-3">Scroll</span>
           <div className="w-px h-12 bg-gradient-to-b from-white to-transparent" />
         </div>
