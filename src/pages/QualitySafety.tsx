@@ -1,3 +1,4 @@
+import { buttonVariants } from "@/components/ui/button";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ClipboardCheck, Factory, HardHat, Layers, PenTool, ShieldCheck, Droplets, FileText, Phone } from "lucide-react";
@@ -218,7 +219,7 @@ export default function QualitySafety() {
               Maintenance is a core service line for us, run with the same drawing control, safety protocol and snag discipline as new work —
               for example our running contract at Embassy Techzone, Hinjewadi for Embassy REIT.
             </p>
-            <Link to="/maintenance-services" className="mt-5 inline-flex rounded-lg bg-primary text-primary-foreground px-5 py-3 font-semibold hover:opacity-90">
+            <Link to="/maintenance-services" className={buttonVariants({ size: "lg", className: "mt-5" })}>
               Facade maintenance &amp; AMC
             </Link>
           </div>
@@ -257,13 +258,13 @@ export default function QualitySafety() {
             </p>
           </div>
           <div className="flex flex-col sm:flex-row lg:flex-col gap-3">
-            <button onClick={() => setQuoteOpen(true)} className="rounded-xl bg-stone-950 text-white font-bold px-6 py-4 hover:bg-stone-800 inline-flex items-center justify-center">
-              <FileText className="mr-2 h-4 w-4" /> Request prequalification documents
+            <button onClick={() => setQuoteOpen(true)} className={buttonVariants({ variant: "dark", size: "lg" })}>
+              <FileText /> Request prequalification documents
             </button>
             <Link
               to="/company-profile"
               onClick={() => openProfile(1, "slides")}
-              className="rounded-xl border-2 border-stone-950 text-stone-950 font-bold px-6 py-4 text-center hover:bg-stone-950 hover:text-white"
+              className={buttonVariants({ variant: "outline", size: "lg" })}
             >
               View the company profile
             </Link>

@@ -347,17 +347,15 @@ export default function Services() {
               <Link to="/contact">
                 <Button
                   size="lg"
-                  className="bg-primary hover:bg-primary/90 text-primary-foreground px-8 py-6 text-base"
                 >
                   Get Free Quote
-                  <ArrowRight className="ml-2 h-4 w-4" />
+                  <ArrowRight />
                 </Button>
               </Link>
               <Link to="/portfolio">
                 <Button
+                  variant="onDark"
                   size="lg"
-                  variant="outline"
-                  className="px-8 py-6 text-base"
                 >
                   View Our Projects
                 </Button>
@@ -473,13 +471,13 @@ export default function Services() {
                   {/* CTA */}
                   <div className="flex flex-wrap gap-3 pt-2">
                     <Link to="/contact">
-                      <Button className="btn-glossy group">
+                      <Button className="h-auto min-h-11 whitespace-normal py-2.5">
                         Get {service.title} Quote
-                        <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-1 transition-transform" />
+                        <ArrowRight />
                       </Button>
                     </Link>
                     <Link to={service.href}>
-                      <Button variant="outline" className="border-amber-600 text-amber-700 bg-transparent hover:bg-amber-50">Learn More</Button>
+                      <Button variant="outline">Learn More</Button>
                     </Link>
                   </div>
                 </div>
@@ -613,18 +611,17 @@ export default function Services() {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link to="/contact">
               <Button
+                variant="light"
                 size="lg"
-                className="bg-white text-slate-900 hover:bg-slate-100 px-10 py-6 text-base font-bold"
               >
                 Get Free Quote
-                <ArrowRight className="ml-2 h-4 w-4" />
+                <ArrowRight />
               </Button>
             </Link>
             <a href="tel:+918369233566">
               <Button
+                variant="onDark"
                 size="lg"
-                variant="outline"
-                className="bg-white text-slate-900 hover:bg-white/90 border-white font-bold px-10 py-6 text-base gap-2"
               >
                 <Phone size={18} />
                 Call +91 8369233566

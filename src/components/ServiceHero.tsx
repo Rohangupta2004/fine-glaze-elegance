@@ -69,15 +69,14 @@ export const ServiceHero = ({
           <p className="text-lg text-white/75 mb-8 max-w-xl">{subtitle}</p>
           <div className="flex flex-wrap gap-4 mb-10">
             <Link to={primaryCta.to}>
-              <Button size="lg" className="bg-amber-600 hover:bg-amber-700">
+              <Button size="lg">
                 {primaryCta.label}
               </Button>
             </Link>
             <Link to={secondaryCta.to}>
               <Button
+                variant="onDark"
                 size="lg"
-                variant="outline"
-                className="border-white/40 text-white bg-white/5 hover:bg-white hover:text-slate-900"
               >
                 {secondaryCta.label}
               </Button>

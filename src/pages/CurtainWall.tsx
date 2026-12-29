@@ -22,7 +22,7 @@ import SEO from "@/components/SEO";
 import { Layout } from "@/components/layout/Layout";
 import { InstallationFilmSection } from "@/components/home/InstallationFilmSection";
 import { CTASection } from "@/components/home/CTASection";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 
 /* ─── Reusable fade-in wrapper ─── */
 function FadeIn({
@@ -272,18 +272,18 @@ export default function CurtainWall() {
           </p>
 
           <div
-            className="mt-8 flex items-center gap-8 animate-fade-in-up"
+            className="mt-8 flex flex-col sm:flex-row sm:items-center gap-3 animate-fade-in-up"
             style={{ animationDelay: "0.3s" }}
           >
             <Link
               to="/contact"
-              className="text-white font-semibold text-base border-b border-amber-400 pb-0.5 hover:text-amber-400 transition-colors tracking-wide"
+              className={buttonVariants({ size: "lg" })}
             >
               Request a Quotation
             </Link>
             <a
               href="tel:+918369233566"
-              className="text-white/60 font-medium text-base hover:text-white transition-colors tracking-wide"
+              className={buttonVariants({ variant: "onDark", size: "lg" })}
             >
               +91 83692 33566
             </a>
@@ -304,7 +304,7 @@ export default function CurtainWall() {
           </div>
         </div>
 
-        <div className="absolute bottom-8 right-8 flex flex-col items-center gap-2 opacity-40">
+        <div className="absolute bottom-8 right-28 hidden md:flex flex-col items-center gap-2 opacity-40">
           <span className="text-white text-[10px] uppercase tracking-[0.25em] rotate-90 mb-3">Scroll</span>
           <div className="w-px h-12 bg-gradient-to-b from-white to-transparent" />
         </div>
@@ -403,7 +403,7 @@ export default function CurtainWall() {
                 </li>
               </ul>
               <Link to="/contact">
-                <Button className="bg-amber-400 hover:bg-amber-500 text-stone-950 font-bold gap-2">
+                <Button>
                   Request Unitized Quotation <ArrowRight size={16} />
                 </Button>
               </Link>
@@ -493,7 +493,7 @@ export default function CurtainWall() {
                 </div>
 
                 <Link to="/contact">
-                  <Button size="sm" className="bg-stone-900 hover:bg-stone-800 text-white gap-2">
+                  <Button variant="dark" size="sm">
                     Request Quote for {current.title.split(" ")[0]} <ArrowRight size={14} />
                   </Button>
                 </Link>
@@ -571,15 +571,15 @@ export default function CurtainWall() {
             </p>
 
             <div className="grid md:grid-cols-3 gap-4 max-w-2xl mx-auto mb-10">
-              <a href="tel:+918369233566" className="flex items-center justify-center gap-3 p-4 bg-stone-800/80 hover:bg-stone-800 rounded-xl border border-stone-700 transition-colors">
+              <a href="tel:+918369233566" className={cn(buttonVariants({ variant: "onDark", size: "lg" }), "w-full px-4")}>
                 <Phone size={18} className="text-amber-400" />
                 <span className="text-sm font-semibold">+91 83692 33566</span>
               </a>
-              <a href="mailto:info@fineglaze.com" className="flex items-center justify-center gap-3 p-4 bg-stone-800/80 hover:bg-stone-800 rounded-xl border border-stone-700 transition-colors">
+              <a href="mailto:info@fineglaze.com" className={cn(buttonVariants({ variant: "onDark", size: "lg" }), "w-full px-4")}>
                 <Mail size={18} className="text-amber-400" />
                 <span className="text-sm font-semibold">info@fineglaze.com</span>
               </a>
-              <Link to="/contact" className="flex items-center justify-center gap-3 p-4 bg-amber-400 hover:bg-amber-500 text-stone-950 font-bold rounded-xl transition-colors">
+              <Link to="/contact" className={cn(buttonVariants({ size: "lg" }), "w-full px-4")}>
                 <FileText size={18} />
                 <span className="text-sm">Submit Project BOQ</span>
               </Link>

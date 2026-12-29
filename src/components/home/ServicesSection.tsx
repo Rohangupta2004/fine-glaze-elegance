@@ -193,17 +193,17 @@ export const ServicesSection = () => {
         >
           <Link to="/services">
             <Button
-              variant="outline"
-              className="border-primary text-primary hover:bg-primary hover:text-primary-foreground px-8 py-6 group"
+            size="lg"
+            variant="outline"
             >
               View All Services in Detail
-              <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+              <ArrowRight />
             </Button>
           </Link>
           <Link to="/contact">
-            <Button className="btn-glossy text-primary-foreground border-0 group px-8 py-6">
+            <Button size="lg">
               Get a Free Quote
-              <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+              <ArrowRight />
             </Button>
           </Link>
         </motion.div>

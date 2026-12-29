@@ -63,8 +63,8 @@ export default function FacadeMaintenanceAMC() {
               A facade Annual Maintenance Contract (AMC) is the most cost-effective way to protect your building's glass, sealant, and cladding systems — preventing expensive reactive repairs and maintaining property value. Fine Glaze provides comprehensive facade AMC programmes for buildings of all types in Pune and Mumbai.
             </p>
             <div className="flex gap-4">
-              <Link to="/contact"><Button size="lg" className="bg-amber-600 hover:bg-amber-700">Get AMC Quote</Button></Link>
-              <Link to="/maintenance-services"><Button size="lg" variant="outline">Our Services</Button></Link>
+              <Link to="/contact"><Button size="lg">Get AMC Quote</Button></Link>
+              <Link to="/maintenance-services"><Button variant="onDark" size="lg">Our Services</Button></Link>
             </div>
           </div>
           <img src="/projects/embassy-247-37-1.webp" alt="Embassy 247, Vikhroli, Mumbai — facade sealant renewal and glass replacement by Fine Glaze for Embassy REIT" className="rounded-xl shadow-2xl object-cover h-[420px] w-full" loading="eager" width="600" height="420" />

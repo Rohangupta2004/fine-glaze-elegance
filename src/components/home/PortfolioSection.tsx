@@ -34,9 +34,9 @@ export const PortfolioSection = () => {
           </motion.div>
           <motion.div variants={slideRight}>
             <Link to="/portfolio">
-              <Button variant="outline" className="group border-primary/30 hover:border-primary hover:bg-primary/5">
+              <Button variant="outline">
                 View All Projects
-                <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+                <ArrowRight />
               </Button>
             </Link>
           </motion.div>

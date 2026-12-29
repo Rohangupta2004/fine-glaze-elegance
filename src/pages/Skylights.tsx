@@ -4,7 +4,7 @@ import { Layout } from "@/components/layout/Layout";
 import { CTASection } from "@/components/home/CTASection";
 import { ServiceQuickOverview } from "@/components/service/ServiceQuickOverview";
 import { Link } from "react-router-dom";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import {
   ArrowRight,
   MapPin,
@@ -267,18 +267,18 @@ export default function Skylights() {
           </p>
 
           <div
-            className="mt-8 flex items-center gap-8 animate-fade-in-up"
+            className="mt-8 flex flex-col sm:flex-row sm:items-center gap-3 animate-fade-in-up"
             style={{ animationDelay: "0.3s" }}
           >
             <Link
               to="/contact"
-              className="text-white font-semibold text-base border-b border-amber-400 pb-0.5 hover:text-amber-400 transition-colors tracking-wide"
+              className={buttonVariants({ size: "lg" })}
             >
               Get Free Quote
             </Link>
             <a
               href="tel:+918369233566"
-              className="text-white/60 font-medium text-base hover:text-white transition-colors tracking-wide"
+              className={buttonVariants({ variant: "onDark", size: "lg" })}
             >
               +91 83692 33566
             </a>
@@ -300,7 +300,7 @@ export default function Skylights() {
           </div>
         </div>
 
-        <div className="absolute bottom-8 right-8 flex flex-col items-center gap-2 opacity-40">
+        <div className="absolute bottom-8 right-28 hidden md:flex flex-col items-center gap-2 opacity-40">
           <span className="text-white text-[10px] uppercase tracking-[0.25em] rotate-90 mb-3">Scroll</span>
           <div className="w-px h-12 bg-gradient-to-b from-white to-transparent" />
         </div>
@@ -432,7 +432,7 @@ export default function Skylights() {
                 </div>
 
                 <Link to="/contact">
-                  <Button size="sm" className="bg-stone-900 hover:bg-stone-800 text-white gap-2">
+                  <Button variant="dark" size="sm">
                     Get Quote for {current.title.split(" ")[0]} <ArrowRight size={14} />
                   </Button>
                 </Link>
@@ -599,7 +599,7 @@ export default function Skylights() {
 
             <div className="mt-8 text-center">
               <Link to="/contact">
-                <Button size="lg" className="bg-stone-900 hover:bg-stone-800 text-white gap-2 px-8">
+                <Button variant="dark" size="lg">
                   Get Exact Quote — Free Site Visit <ArrowRight size={16} />
                 </Button>
               </Link>

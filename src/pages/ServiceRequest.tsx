@@ -1,3 +1,4 @@
+import { buttonVariants } from "@/components/ui/button";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { AlertTriangle, CheckCircle2, MessageCircle, Phone, Send, Wrench } from "lucide-react";
@@ -148,16 +149,16 @@ export default function ServiceRequest() {
             happening at your building in Pune or Mumbai. We work on facades we didn't install, too.
           </p>
           <div className="mt-6 flex flex-col sm:flex-row gap-3">
-            <a href={telHref} className="inline-flex items-center justify-center rounded-xl bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold px-6 py-3.5">
-              <Phone className="mr-2 h-4 w-4" /> Urgent? Call {company.phone.mobileDisplay}
+            <a href={telHref} className={buttonVariants({ size: "lg" })}>
+              <Phone /> Urgent? Call {company.phone.mobileDisplay}
             </a>
             <a
               href={whatsappHref("Hi Fine Glaze, I'd like to report a facade issue. Sending photos:")}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center rounded-xl border border-white/30 px-6 py-3.5 font-bold hover:bg-white hover:text-stone-900"
+              className={buttonVariants({ variant: "onDark", size: "lg" })}
             >
-              <MessageCircle className="mr-2 h-4 w-4" /> Send photos on WhatsApp
+              <MessageCircle /> Send photos on WhatsApp
             </a>
           </div>
         </div>
@@ -177,9 +178,9 @@ export default function ServiceRequest() {
                 href={whatsappHref(`${summary}\n\nPhotos:`)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-5 inline-flex items-center rounded-xl bg-emerald-600 text-white font-bold px-5 py-3 hover:bg-emerald-500"
+                className={buttonVariants({ size: "lg", className: "mt-5" })}
               >
-                <MessageCircle className="mr-2 h-4 w-4" /> Send photos on WhatsApp
+                <MessageCircle /> Send photos on WhatsApp
               </a>
             </div>
           ) : (
@@ -237,9 +238,9 @@ export default function ServiceRequest() {
               <button
                 type="submit"
                 disabled={sending}
-                className="w-full inline-flex items-center justify-center rounded-xl bg-stone-950 text-white font-bold px-6 py-3.5 hover:bg-stone-800 disabled:opacity-60"
+                className={buttonVariants({ variant: "dark", size: "lg", className: "w-full" })}
               >
-                <Send className="mr-2 h-4 w-4" /> {sending ? "Sending…" : "Send service request"}
+                <Send /> {sending ? "Sending…" : "Send service request"}
               </button>
               <p className="text-xs text-muted-foreground">
                 We only use these details to contact you about this request. See our{" "}

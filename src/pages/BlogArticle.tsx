@@ -255,13 +255,13 @@ export default function BlogArticle() {
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
               <Link to="/contact">
-                <Button className="bg-amber-600 hover:bg-amber-700 text-white gap-2">
+                <Button>
                   Get Free Quote <ArrowRight size={16} />
                 </Button>
               </Link>
               <a href="tel:+918369233566">
                 <Button
-                  className="bg-white text-slate-900 hover:bg-white/90 font-bold gap-2"
+                variant="light"
                 >
                   <Phone size={16} /> Call Now
                 </Button>

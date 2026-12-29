@@ -1,3 +1,4 @@
+import { buttonVariants } from "@/components/ui/button";
 import { Layout } from "@/components/layout/Layout";
 import { Link } from "react-router-dom";
 import { ArrowRight, Clock, Tag } from "lucide-react";
@@ -117,7 +118,7 @@ export default function Blog() {
             commitment.
           </p>
           <Link to="/contact">
-            <button className="bg-amber-600 hover:bg-amber-700 text-white px-8 py-3 rounded-lg font-semibold transition-colors">
+            <button className={buttonVariants({ size: "lg" })}>
               Ask Our Experts
             </button>
           </Link>

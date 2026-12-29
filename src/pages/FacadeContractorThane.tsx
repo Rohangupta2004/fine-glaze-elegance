@@ -67,8 +67,8 @@ export default function FacadeContractorThane() {
               Fine Glaze serves Thane's booming residential and commercial real estate market with complete facade solutions — ACP cladding, curtain walls, glass railings, structural glazing, and facade AMC — all engineered for Maharashtra's coastal-proximate environment.
             </p>
             <div className="flex gap-4">
-              <Link to="/contact"><Button size="lg" className="bg-amber-600 hover:bg-amber-700">Get Free Quote</Button></Link>
-              <Link to="/portfolio"><Button size="lg" variant="outline">View Projects</Button></Link>
+              <Link to="/contact"><Button size="lg">Get Free Quote</Button></Link>
+              <Link to="/portfolio"><Button variant="onDark" size="lg">View Projects</Button></Link>
             </div>
           </div>
           <img src="/projects/embassy-247-37-1.webp" alt="Embassy 247, Vikhroli, Mumbai — facade sealant and glass replacement by Fine Glaze for Embassy REIT" className="rounded-xl shadow-2xl object-cover h-[420px] w-full" loading="eager" width="600" height="420" />

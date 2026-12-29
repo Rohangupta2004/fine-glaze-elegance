@@ -73,9 +73,9 @@ If the second site uses Next.js or another framework, keep the data files and th
 
 ## Do not copy: problems on this site
 
-These were left as they are, because the request was to add and not change. The first three matter most.
+These were left as they are, because the request was to add and not change. The first three matter most. The first was partly fixed in December 2026.
 
-1. **The admin password is in the public code.** Five admin pages compare against a password written in the source. The repository is public and the password also ships to every browser. Move admin access to Supabase login, change the password, and check that storage does not accept uploads from visitors who are not logged in. This is a security problem, not only an SEO one.
+1. **An admin password was in the public code.** The five pages that used it have been removed, but the old password is still in the GitHub history, so never use it again anywhere. Check that Supabase storage rejects uploads from visitors who are not logged in: removing the pages does not change that setting. On a second site, use a real login from day one.
 2. **Wrong addresses return the homepage as if it were a real page.** The last rule in `vercel.json` sends every unknown URL to `/` with a success code. Google calls this a soft 404. Unknown URLs should return a real 404.
 3. **Prices are public although they are marked as not approved.** `docs/PRICING_FOR_APPROVAL.md` says prices are hidden, but 62 built pages show rupee figures. Approve them or remove them.
 4. **"Free site visit" is promised in the markup or text of 86 pages,** while the growth plan lists it as an open decision.

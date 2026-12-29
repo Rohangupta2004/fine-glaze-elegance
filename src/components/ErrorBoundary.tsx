@@ -1,3 +1,4 @@
+import { buttonVariants } from "@/components/ui/button";
 import { Component, type ReactNode } from "react";
 
 interface Props {
@@ -35,7 +36,7 @@ export class ErrorBoundary extends Component<Props, State> {
             </p>
             <button
               onClick={() => window.location.reload()}
-              className="px-6 py-3 bg-stone-900 text-white font-medium hover:bg-stone-800 transition-colors"
+              className={buttonVariants({ variant: "dark", size: "lg" })}
             >
               Refresh Page
             </button>

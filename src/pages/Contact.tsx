@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Layout } from "@/components/layout/Layout";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import { cn } from "@/lib/utils";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
@@ -279,12 +279,12 @@ const Contact = () => {
                         to you within 1 business hour during working hours.
                       </p>
                       <Button
+                        variant="outline"
+                        className="mt-4"
                         onClick={() => {
                           setIsSubmitted(false);
                           setFormData({ name: "", email: "", phone: "", projectType: "", message: "", preferCallback: false });
                         }}
-                        variant="outline"
-                        className="mt-4"
                       >
                         Send Another Message
                       </Button>
@@ -397,25 +397,27 @@ const Contact = () => {
                       {/* Dual CTA — Send Enquiry + Call Now */}
                       <div className="flex flex-col sm:flex-row gap-3">
                         <Button
+                          size="lg"
+                          variant="dark"
+                          className="sm:flex-1"
                           type="submit"
                           disabled={isSubmitting}
-                          className="flex-1 bg-stone-900 hover:bg-amber-700 text-white py-5 text-sm font-semibold tracking-wide transition-colors duration-300"
                         >
                           {isSubmitting ? (
                             <>
-                              <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin mr-2" />
+                              <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
                               Sending...
                             </>
                           ) : (
                             <>
-                              <Send size={16} className="mr-2" />
+                              <Send size={16} />
                               Send Enquiry
                             </>
                           )}
                         </Button>
                         <a
                           href="tel:+918369233566"
-                          className="flex-1 inline-flex items-center justify-center gap-2 border-2 border-amber-600 text-amber-700 hover:bg-amber-50 py-3 text-sm font-semibold tracking-wide transition-colors duration-200 rounded-md"
+                          className={buttonVariants({ variant: "outline", size: "lg", className: "sm:flex-1" })}
                         >
                           <PhoneCall size={16} />
                           Call Now

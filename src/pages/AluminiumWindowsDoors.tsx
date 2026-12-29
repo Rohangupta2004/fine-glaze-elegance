@@ -1,3 +1,4 @@
+import { buttonVariants } from "@/components/ui/button";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, CheckCircle2, Phone, Calculator } from "lucide-react";
@@ -164,15 +165,15 @@ export default function AluminiumWindowsDoors() {
           <div className="mt-8 flex flex-col sm:flex-row gap-3">
             <button
               onClick={() => setQuoteOpen(true)}
-              className="inline-flex items-center justify-center rounded-xl bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold px-7 py-4"
+              className={buttonVariants({ size: "lg" })}
             >
-              Request a site measurement <ArrowRight className="ml-2 h-5 w-5" />
+              Request a site measurement <ArrowRight />
             </button>
             <a
               href={telHref}
-              className="inline-flex items-center justify-center rounded-xl border border-white/40 bg-white/10 text-white font-bold px-7 py-4 hover:bg-white hover:text-stone-900"
+              className={buttonVariants({ variant: "onDark", size: "lg" })}
             >
-              <Phone className="mr-2 h-4 w-4" /> {company.phone.mobileDisplay}
+              <Phone /> {company.phone.mobileDisplay}
             </a>
           </div>
           <p className="mt-4 text-xs text-white/50">Pictured: terrace enclosure, Samundra Tarang, Dadar (W) — completed by Fine Glaze.</p>
@@ -329,10 +330,10 @@ export default function AluminiumWindowsDoors() {
           <h2 className="text-2xl md:text-3xl font-extrabold text-stone-950">Get your windows measured and quoted</h2>
           <p className="mt-2 text-stone-900/80">Pune, PCMC, Mumbai, Navi Mumbai and Thane.</p>
           <div className="mt-6 flex flex-col sm:flex-row gap-3 justify-center">
-            <button onClick={() => setQuoteOpen(true)} className="rounded-xl bg-stone-950 text-white font-bold px-7 py-4 hover:bg-stone-800">
+            <button onClick={() => setQuoteOpen(true)} className={buttonVariants({ variant: "dark", size: "lg" })}>
               Request a site measurement
             </button>
-            <a href={telHref} className="rounded-xl border-2 border-stone-950 text-stone-950 font-bold px-7 py-4 hover:bg-stone-950 hover:text-white">
+            <a href={telHref} className={buttonVariants({ variant: "light", size: "lg" })}>
               Call {company.phone.mobileDisplay}
             </a>
           </div>

@@ -72,10 +72,10 @@ export default function ItParkFacade() {
             <p className="text-lg text-white/80 mb-8">Fine Glaze is a specialist facade contractor for IT parks, technology campuses, and corporate office complexes in Pune and Mumbai. Our LEED-compatible curtain wall systems, energy-efficient glazing specifications, backed by work on Embassy REIT and L&T Construction campuses.</p>
             <div className="flex gap-4">
               <Link to="/contact">
-                <Button size="lg" className="bg-amber-600 hover:bg-amber-700">Get Free Quote</Button>
+                <Button size="lg">Get Free Quote</Button>
               </Link>
               <Link to="/portfolio">
-                <Button size="lg" variant="outline">View Projects</Button>
+                <Button variant="onDark" size="lg">View Projects</Button>
               </Link>
             </div>
           </div>

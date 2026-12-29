@@ -70,10 +70,10 @@ export default function CurtainWallVsStructuralGlazing() {
             <p className="text-lg text-white/80 mb-8">Curtain wall systems and structural glazing are both popular glass facade solutions for commercial buildings in India — but they are fundamentally different systems with different aesthetics, costs, and performance profiles. This guide explains the key differences to help architects and developers make the right choice.</p>
             <div className="flex gap-4">
               <Link to="/contact">
-                <Button size="lg" className="bg-amber-600 hover:bg-amber-700">Get Free Quote</Button>
+                <Button size="lg">Get Free Quote</Button>
               </Link>
               <Link to="/portfolio">
-                <Button size="lg" variant="outline">View Projects</Button>
+                <Button variant="onDark" size="lg">View Projects</Button>
               </Link>
             </div>
           </div>

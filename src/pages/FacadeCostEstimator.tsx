@@ -1,3 +1,4 @@
+import { buttonVariants } from "@/components/ui/button";
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { Calculator, Info, MessageCircle, Phone, RotateCcw } from "lucide-react";
@@ -154,11 +155,11 @@ export default function FacadeCostEstimator() {
               Until then, we will give you a site-specific figure directly.
             </p>
             <div className="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
-              <button onClick={() => setQuoteOpen(true)} className="rounded-xl bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold px-7 py-4">
+              <button onClick={() => setQuoteOpen(true)} className={buttonVariants({ size: "lg" })}>
                 Request a quotation
               </button>
-              <a href={telHref} className="inline-flex items-center justify-center rounded-xl border border-white/40 px-7 py-4 font-bold hover:bg-white hover:text-stone-900">
-                <Phone className="mr-2 h-4 w-4" /> {company.phone.mobileDisplay}
+              <a href={telHref} className={buttonVariants({ variant: "onDark", size: "lg" })}>
+                <Phone /> {company.phone.mobileDisplay}
               </a>
             </div>
           </div>
@@ -298,7 +299,7 @@ export default function FacadeCostEstimator() {
                   <div className="mt-auto pt-6 grid gap-2">
                     <button
                       onClick={() => setQuoteOpen(true)}
-                      className="rounded-xl bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold px-5 py-3"
+                      className={buttonVariants({ size: "lg" })}
                     >
                       Get a site-specific quote
                     </button>

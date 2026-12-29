@@ -5,22 +5,30 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded font-semibold ring-offset-background transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 [&_.lucide-arrow-right]:transition-transform [&_.lucide-arrow-right]:duration-200 hover:[&_.lucide-arrow-right]:translate-x-0.5",
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground hover:bg-primary/90",
+        // Main action: solid brand bronze. One per section.
+        default: "bg-primary text-primary-foreground hover:bg-[hsl(27_65%_31%)] active:bg-[hsl(27_65%_27%)]",
+        // Strong action on light sections and forms.
+        dark: "bg-stone-900 text-white hover:bg-stone-700 active:bg-stone-950",
+        // Second action on light backgrounds.
+        outline: "border border-stone-300 bg-white text-stone-900 hover:border-stone-900 hover:bg-stone-50",
+        // Second action on dark backgrounds and photos.
+        onDark: "border border-white/40 bg-white/5 text-white hover:border-white hover:bg-white hover:text-stone-900",
+        // Main action on bronze backgrounds.
+        light: "bg-white text-stone-900 hover:bg-stone-200",
         destructive: "bg-destructive text-destructive-foreground hover:bg-destructive/90",
-        outline: "border border-white bg-white text-slate-900 hover:bg-white/90",
         secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/80",
         ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
       },
       size: {
-        default: "h-10 px-4 py-2",
-        sm: "h-9 px-3",
-        lg: "h-11 px-8",
-        icon: "h-10 w-10",
+        default: "h-11 px-5 text-sm",
+        sm: "h-9 px-4 text-[13px]",
+        lg: "h-12 px-7 text-[15px]",
+        icon: "h-11 w-11",
       },
     },
     defaultVariants: {
