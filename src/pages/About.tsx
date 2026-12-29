@@ -5,6 +5,7 @@ import { Target, Eye, Shield, Users, Award, Clock, FileCheck2, Factory, MapPin, 
 import { Link } from "react-router-dom";
 import { company, telHref } from "@/data/company";
 import SEO from "@/components/SEO";
+import { breadcrumbSchema } from "@/lib/schema";
 import { useSiteMedia } from "@/hooks/useSiteMedia";
 
 const values = [
@@ -49,6 +50,7 @@ const About = () => {
         title="About Fine Glaze | Facade Contractor, Pune & Mumbai"
         description="Fine Glaze is a Pune-based facade contractor founded by Deepak Gupta (B.E. Civil, 11+ yrs incl. Al Ghurair Group). Own fabrication unit in Pisoli, 40+ core team, ~20,566 sqm delivered."
         canonical="https://fineglaze.com/about"
+        schemas={[breadcrumbSchema({ name: "About", path: "/about" })]}
         keywords="about Fine Glaze, Fine Glaze Pune, Deepak Gupta Fine Glaze, facade contractor Pune team, facade fabrication unit Pune"
         schema={{
           "@context": "https://schema.org",

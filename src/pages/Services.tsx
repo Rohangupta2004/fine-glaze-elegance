@@ -23,6 +23,7 @@ import { Button } from "@/components/ui/button";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import { cn } from "@/lib/utils";
 import SEO from "@/components/SEO";
+import { breadcrumbSchema } from "@/lib/schema";
 
 /* ================= SERVICES DATA ================= */
 const services = [
@@ -271,6 +272,7 @@ export default function Services() {
         title="Facade, Glazing & ACP Services in Pune & Mumbai | Fine Glaze"
         description="Fine Glaze offers full-range facade services in Pune and Mumbai: curtain walls, structural glazing, ACP cladding, glass railings, skylights, aluminium louvers, glass partitions, AMC maintenance and more."
         canonical="https://fineglaze.com/services"
+        schemas={[breadcrumbSchema({ name: "Services", path: "/services" })]}
         keywords="facade services in Pune and Mumbai, facade systems, glass facade services, curtain wall, structural glazing, ACP cladding, glass railings, skylights"
         schema={{
           "@context": "https://schema.org",

@@ -28,6 +28,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import SEO from "@/components/SEO";
+import { breadcrumbSchema } from "@/lib/schema";
 import { supabase, isSupabaseConfigured } from "@/lib/supabase";
 
 /* ─── Reusable fade-in wrapper ─── */
@@ -163,6 +164,7 @@ const Contact = () => {
         title="Contact Fine Glaze for a Facade Project Consultation | Fine Glaze"
         description="Contact Fine Glaze for a facade project consultation in Pune and Mumbai. Request a site visit, quotation, and engineering assessment for aluminium facades, curtain walls, and structural glazing."
         canonical="https://fineglaze.com/contact"
+        schemas={[breadcrumbSchema({ name: "Contact", path: "/contact" })]}
         keywords="facade contractor consultation in Pune and Mumbai, facade site visit, facade quotation, glazing contractor contact, facade project enquiry"
         schema={{
           "@context": "https://schema.org",

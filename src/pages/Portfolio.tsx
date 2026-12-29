@@ -7,6 +7,7 @@ import { projectsData } from "@/data/projects";
 import { Link } from "react-router-dom";
 import { MapPin, ArrowRight, Calendar, User } from "lucide-react";
 import SEO from "@/components/SEO";
+import { breadcrumbSchema } from "@/lib/schema";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import { cn } from "@/lib/utils";
 import { AnimatedNumber } from "@/components/common/AnimatedNumber";
@@ -339,6 +340,7 @@ const Portfolio = () => {
         title="Facade Projects in Pune & Mumbai | Fine Glaze Portfolio"
         description="Documented Fine Glaze facade projects with client, scope and status: Embassy 247 (Embassy REIT), Pune Airport SS cladding, LTIMindtree Mahape, Nanavati Max Hospital, Salsette-27 and more."
         canonical="https://fineglaze.com/portfolio"
+        schemas={[breadcrumbSchema({ name: "Portfolio", path: "/portfolio" })]}
         keywords="facade projects Pune, facade projects Mumbai, Fine Glaze projects, glass facade projects, ACP cladding projects"
         schema={portfolioSchema}
       />
