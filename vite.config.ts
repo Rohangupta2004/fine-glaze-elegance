@@ -64,6 +64,12 @@ const staticSeoUrls = [
   "/quality-safety",
   "/service-request",
   "/facade-cost-estimator",
+  // Installation film and city pages with local project proof (Dec 2026)
+  "/how-unitized-curtain-walls-are-installed",
+  "/acp-cladding-mumbai",
+  "/glass-railing-mumbai",
+  "/facade-maintenance-mumbai",
+  "/facade-maintenance-pune",
 ];
 
 // 4. Project Slugs — derived from src/data/projects.ts so new projects are always pre-rendered.

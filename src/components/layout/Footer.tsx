@@ -21,6 +21,41 @@ const services = [
   { label: "Facade Maintenance", href: "/maintenance-services" },
 ];
 
+const moreLinks = [
+  {
+    label: "Pune",
+    links: [
+      { label: "Curtain walls", href: "/curtain-wall-pune" },
+      { label: "Structural glazing", href: "/structural-glazing-pune" },
+      { label: "ACP cladding", href: "/acp-cladding-pune" },
+      { label: "Glass railings", href: "/glass-railing-pune" },
+      { label: "Facade maintenance", href: "/facade-maintenance-pune" },
+    ],
+  },
+  {
+    label: "Mumbai",
+    links: [
+      { label: "Curtain walls", href: "/curtain-wall-mumbai" },
+      { label: "Structural glazing", href: "/structural-glazing-mumbai" },
+      { label: "ACP cladding", href: "/acp-cladding-mumbai" },
+      { label: "Glass railings", href: "/glass-railing-mumbai" },
+      { label: "Aluminium facades", href: "/aluminium-facade-mumbai" },
+      { label: "Facade maintenance", href: "/facade-maintenance-mumbai" },
+    ],
+  },
+  {
+    label: "Guides",
+    links: [
+      { label: "Curtain wall installation film", href: "/how-unitized-curtain-walls-are-installed" },
+      { label: "Curtain wall vs structural glazing", href: "/curtain-wall-vs-structural-glazing" },
+      { label: "PVDF vs powder coating", href: "/pvdf-vs-powder-coating-aluminium" },
+      { label: "Aluminium vs ACP cladding", href: "/aluminium-vs-acp-cladding" },
+      { label: "Facade AMC guide", href: "/facade-amc-guide" },
+      { label: "Facade waterproofing", href: "/facade-waterproofing" },
+    ],
+  },
+];
+
 export const Footer = () => {
   return (
     <footer 
@@ -160,6 +195,22 @@ export const Footer = () => {
               <span className="text-white/50">· Other locations considered case by case</span>
             </nav>
           </div>
+        </div>
+      </div>
+
+      {/* Services by city, and guides that need a route in */}
+      <div className="border-t border-white/10 py-5">
+        <div className="container mx-auto px-4 space-y-3 text-xs">
+          {moreLinks.map((group) => (
+            <nav key={group.label} aria-label={group.label} className="flex flex-wrap items-baseline gap-x-4 gap-y-1 text-white/70">
+              <span className="w-full sm:w-14 font-semibold text-white">{group.label}</span>
+              {group.links.map((link) => (
+                <Link key={link.href} to={link.href} className="py-1 hover:text-amber-400 transition-colors">
+                  {link.label}
+                </Link>
+              ))}
+            </nav>
+          ))}
         </div>
       </div>
 

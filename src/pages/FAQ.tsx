@@ -21,6 +21,7 @@ import {
 } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import SEO from "@/components/SEO";
+import { breadcrumbSchema } from "@/lib/schema";
 
 // --- DATA & SCHEMA ---
 const faqDatabase = [
@@ -135,6 +136,7 @@ export default function FAQ() {
         title="Facade, Glazing, ACP and Curtain Wall FAQs | Fine Glaze"
         description="Facade contractor FAQ India — 11 expert answers on curtain wall installation, structural glazing costs, ACP cladding prices, waterproofing, and facade maintenance AMC."
         canonical="https://fineglaze.com/faq"
+        schemas={[breadcrumbSchema({ name: "FAQ", path: "/faq" })]}
         keywords="facade contractor FAQ India, curtain wall FAQ, structural glazing FAQ, ACP cladding FAQ, facade cost, facade maintenance questions"
         schema={jsonLd}
       />

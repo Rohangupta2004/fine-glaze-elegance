@@ -4,6 +4,7 @@ import { ArrowRight, Clock, Tag } from "lucide-react";
 import { blogPostsList } from "@/data/blog";
 import { useBlogImages } from "@/hooks/useBlogImages";
 import SEO from "@/components/SEO";
+import { breadcrumbSchema } from "@/lib/schema";
 import { getArticleImageSrcSet } from "@/data/articleVisuals";
 import { getArticleEnhancement } from "@/lib/articleSeo";
 
@@ -15,6 +16,7 @@ export default function Blog() {
         title="Facade & Glazing Guides, Costs & Tips | Fine Glaze"
         description="Expert articles on facade engineering, structural glazing costs, curtain wall comparisons, glass types, and how to choose the right contractor in India. Free knowledge by Fine Glaze."
         canonical="https://fineglaze.com/blog"
+        schemas={[breadcrumbSchema({ name: "Articles", path: "/blog" })]}
         keywords="facade blog India, structural glazing cost guide, curtain wall article, glass facade tips, ACP vs HPL, facade contractor guide"
         schema={{
           "@context": "https://schema.org",

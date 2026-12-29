@@ -78,6 +78,9 @@ const FacadeMaintenanceAMC = lazy(() => import("./pages/FacadeMaintenanceAMC"));
 const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
 const TermsOfService = lazy(() => import("./pages/TermsOfService"));
 
+const UnitizedCurtainWallFilm = lazy(() => import("./pages/UnitizedCurtainWallFilm"));
+const LocalService = lazy(() => import("./pages/LocalService"));
+
 const InspectionDashboard = lazy(() => import("./pages/InspectionDashboard"));
 const InspectionNew = lazy(() => import("./pages/InspectionNew"));
 const InspectionView = lazy(() => import("./pages/InspectionView"));
@@ -179,6 +182,12 @@ export const routes = [
       { path: "facade-amc-guide", element: <L><FacadeMaintenanceAMC /></L> },
       { path: "privacy-policy", element: <L><PrivacyPolicy /></L> },
       { path: "terms-of-service", element: <L><TermsOfService /></L> },
+      { path: "how-unitized-curtain-walls-are-installed", element: <L><UnitizedCurtainWallFilm /></L> },
+      // Service + city pages with local project proof (src/data/localServicePages.ts)
+      { path: "acp-cladding-mumbai", element: <L><LocalService slug="acp-cladding-mumbai" /></L> },
+      { path: "glass-railing-mumbai", element: <L><LocalService slug="glass-railing-mumbai" /></L> },
+      { path: "facade-maintenance-mumbai", element: <L><LocalService slug="facade-maintenance-mumbai" /></L> },
+      { path: "facade-maintenance-pune", element: <L><LocalService slug="facade-maintenance-pune" /></L> },
       // Site Inspection App
       { path: "inspection", element: <L><InspectionDashboard /></L> },
       { path: "inspection/new", element: <L><InspectionNew /></L> },

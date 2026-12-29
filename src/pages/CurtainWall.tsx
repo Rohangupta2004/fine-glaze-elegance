@@ -20,6 +20,7 @@ import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import { cn } from "@/lib/utils";
 import SEO from "@/components/SEO";
 import { Layout } from "@/components/layout/Layout";
+import { InstallationFilmSection } from "@/components/home/InstallationFilmSection";
 import { CTASection } from "@/components/home/CTASection";
 import { Button } from "@/components/ui/button";
 
@@ -586,6 +587,9 @@ export default function CurtainWall() {
           </FadeIn>
         </div>
       </section>
+
+      {/* ════════════ INSTALLATION FILM ════════════ */}
+      <InstallationFilmSection />
 
       {/* ════════════ FAQ SECTION ════════════ */}
       <section className="py-16 md:py-20 bg-stone-50">
