@@ -5,7 +5,7 @@ import { ArrowRight, Clock, Tag } from "lucide-react";
 import { blogPostsList } from "@/data/blog";
 import { useBlogImages } from "@/hooks/useBlogImages";
 import SEO from "@/components/SEO";
-import { breadcrumbSchema } from "@/lib/schema";
+import { breadcrumbSchema, ORG_REF } from "@/lib/schema";
 import { getArticleImageSrcSet } from "@/data/articleVisuals";
 import { getArticleEnhancement } from "@/lib/articleSeo";
 
@@ -24,11 +24,7 @@ export default function Blog() {
           "@type": "Blog",
           "name": "Fine Glaze Blog",
           "url": "https://fineglaze.com/blog",
-          "publisher": {
-            "@type": "Organization",
-            "name": "Fine Glaze",
-            "logo": "https://fineglaze.com/Logofg.webp",
-          },
+          "publisher": ORG_REF,
         }}
       />
 

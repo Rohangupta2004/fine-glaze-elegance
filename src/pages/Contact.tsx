@@ -1,3 +1,4 @@
+import { company } from "@/data/company";
 import { useState } from "react";
 import { Layout } from "@/components/layout/Layout";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
@@ -23,12 +24,12 @@ import {
   CheckCircle2,
   ArrowRight,
   Building2,
-  Star,
+  Award,
   ShieldCheck,
 } from "lucide-react";
 import { toast } from "sonner";
 import SEO from "@/components/SEO";
-import { breadcrumbSchema } from "@/lib/schema";
+import { breadcrumbSchema, BUSINESS_REF } from "@/lib/schema";
 import { supabase, isSupabaseConfigured } from "@/lib/supabase";
 
 /* ─── Reusable fade-in wrapper ─── */
@@ -169,20 +170,7 @@ const Contact = () => {
         schema={{
           "@context": "https://schema.org",
           "@type": "ContactPage",
-          mainEntity: {
-            "@type": "LocalBusiness",
-            name: "Fine Glaze",
-            telephone: "+91-8369233566",
-            email: "info@fineglaze.com",
-            address: {
-              "@type": "PostalAddress",
-              streetAddress: "A3 LW-13, Pragati Serene Building, Sr.No.2, HDFC Bank Chowk, Plot B, Autadwadi Handewadi, Mahadev Wadi, Mohammed Wadi",
-              addressLocality: "Pune",
-              addressRegion: "Maharashtra",
-              postalCode: "411060",
-              addressCountry: "IN",
-            },
-          },
+          mainEntity: BUSINESS_REF,
         }}
       />
 
@@ -218,7 +206,7 @@ const Contact = () => {
             <span className="text-gradient-gold">Together.</span>
           </h1>
           <p className="mt-3 md:mt-4 text-white/60 text-sm md:text-lg max-w-md leading-relaxed">
-            Free site consultation. Detailed quote within 24 hours.
+            Written quotation {company.promises.quotation}.
           </p>
         </div>
       </section>
@@ -233,8 +221,8 @@ const Contact = () => {
             {[
               { icon: <ShieldCheck size={16} className="text-amber-600" />, text: "No automated replies — real engineers" },
               { icon: <CheckCircle2 size={16} className="text-amber-600" />, text: "Free site visit & measurement" },
-              { icon: <Clock size={16} className="text-amber-600" />, text: "Written proposal in 48 hours" },
-              { icon: <Star size={16} className="text-amber-600" />, text: "5-Star Rated on Google" },
+              { icon: <Clock size={16} className="text-amber-600" />, text: "Written quotation 48 hours after drawings or measurements" },
+              { icon: <Award size={16} className="text-amber-600" />, text: "Embassy REIT Best Vendor Performance 2024" },
             ].map((item) => (
               <div key={item.text} className="flex items-center gap-2 font-medium">
                 {item.icon}
@@ -276,7 +264,7 @@ const Contact = () => {
                       </h3>
                       <p className="text-stone-500 text-sm max-w-md mx-auto">
                         Thank you. Our team will review your inquiry and get back
-                        to you within 1 business hour during working hours.
+                        to you {company.promises.reply}.
                       </p>
                       <Button
                         variant="outline"
@@ -425,19 +413,20 @@ const Contact = () => {
                       </div>
 
                       {/* Social proof nudge */}
-                      <div className="flex items-center justify-center gap-3 pt-1">
-                        <div className="flex items-center gap-0.5">
-                          {[...Array(5)].map((_, i) => (
-                            <Star key={i} size={12} className="fill-amber-400 text-amber-400" />
-                          ))}
-                        </div>
-                        <p className="text-[11px] text-stone-500">
-                          5-Star Rated on Google · Trusted by Embassy REIT, LTIMindtree & more
-                        </p>
-                      </div>
+                      <p className="pt-1 text-center text-xs text-stone-500">
+                        Clients include Embassy REIT, L&amp;T Construction and Jindal Stainless.{" "}
+                        <a
+                          href={company.address.mapsUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="font-semibold text-stone-700 underline underline-offset-2 hover:text-amber-700"
+                        >
+                          Read our Google reviews
+                        </a>
+                      </p>
 
                       <p className="text-[11px] text-stone-400 text-center">
-                        We'll never share your information. Expect a reply within 1 business hour.
+                        We'll never share your information. Expect a reply {company.promises.reply}.
                       </p>
                     </form>
                   )}
@@ -455,7 +444,7 @@ const Contact = () => {
                   Why Reach Out
                 </p>
                 <h3 className="text-lg font-bold text-stone-900 mb-4">
-                  We respond within 1 business hour.
+                  We reply {company.promises.reply}.
                 </h3>
                 <p className="text-stone-500 text-sm leading-relaxed mb-5">
                   No automated replies — you'll speak directly with our engineering team.
@@ -463,7 +452,7 @@ const Contact = () => {
                 <div className="space-y-3">
                   {[
                     { text: "Free site visit & measurement", sub: "Our engineers visit at no cost" },
-                    { text: "Written proposal in 48 hours", sub: "Transparent scope, specs & pricing" },
+                    { text: "Written quotation in 48 hours", sub: "After we receive drawings or site measurements" },
                     { text: "No obligation", sub: "Get the information you need" },
                   ].map((item) => (
                     <div key={item.text} className="flex gap-3 group">
@@ -499,7 +488,7 @@ const Contact = () => {
                   </div>
                   <div>
                     <p className="text-sm font-semibold">info@fineglaze.com</p>
-                    <p className="text-[10px] text-stone-400">We reply within 1 hour</p>
+                    <p className="text-[10px] text-stone-400">We reply {company.promises.reply}</p>
                   </div>
                 </a>
                 <div className="flex items-center gap-3 text-stone-400 opacity-80">
@@ -554,9 +543,9 @@ const Contact = () => {
               {/* Quick stat strip */}
               <div className="grid grid-cols-3 gap-px bg-stone-200">
                 {[
-                  { num: "10+", label: "Projects" },
-                  { num: "10+", label: "Years" },
-                  { num: "<1hr", label: "Response" },
+                  { num: company.stats.projectRecords, label: "Projects" },
+                  { num: "11+ yrs", label: "Founder exp." },
+                  { num: "1 day", label: "Reply time" },
                 ].map((s) => (
                   <div key={s.label} className="bg-white text-center py-4 md:py-5">
                     <p className="text-lg md:text-xl font-extrabold text-stone-900">{s.num}</p>

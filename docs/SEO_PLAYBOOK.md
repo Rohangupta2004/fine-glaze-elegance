@@ -73,15 +73,15 @@ If the second site uses Next.js or another framework, keep the data files and th
 
 ## Do not copy: problems on this site
 
-These were left as they are, because the request was to add and not change. The first three matter most. The first was partly fixed in December 2026.
+These were left as they are, because the request was to add and not change. Numbers 1 and 3 matter most. Those marked as fixed are kept here so the second site does not repeat them.
 
 1. **An admin password was in the public code.** The five pages that used it have been removed, but the old password is still in the GitHub history, so never use it again anywhere. Check that Supabase storage rejects uploads from visitors who are not logged in: removing the pages does not change that setting. On a second site, use a real login from day one.
-2. **Wrong addresses return the homepage as if it were a real page.** The last rule in `vercel.json` sends every unknown URL to `/` with a success code. Google calls this a soft 404. Unknown URLs should return a real 404.
+2. **Fixed December 2026: wrong addresses returned the homepage as if it were a real page.** A catch-all rule in `vercel.json` did this, and Google calls it a soft 404. The rule is gone and the build now makes `dist/404.html`. If you add a page that is not pre-rendered, list it in the `rewrites` in `vercel.json`, or it will show as not found.
 3. **Prices are public although they are marked as not approved.** `docs/PRICING_FOR_APPROVAL.md` says prices are hidden, but 62 built pages show rupee figures. Approve them or remove them.
 4. **"Free site visit" is promised in the markup or text of 86 pages,** while the growth plan lists it as an open decision.
-5. **The business is described twice on 36 pages.** Older pages add their own `LocalBusiness` block instead of pointing to the one in `index.html`. New pages should use `BUSINESS_REF` from `schema.ts`.
-6. **Several articles chase the same search.** There are two on spider glazing, two on unitized vs stick, and two on structural glazing cost. Merge each pair and redirect the weaker URL.
-7. **Many articles have few links to them.** 33 of 62 have three or fewer. Link to them from service pages.
+5. **Fixed December 2026: the business was described twice on 36 pages.** Every page now points to the one record in `index.html` with `BUSINESS_REF` or `ORG_REF` from `schema.ts`. A test stops new copies.
+6. **Partly fixed: several articles chased the same search.** Seven pairs were merged in December 2026 with permanent redirects. The two structural glazing cost articles are still separate, because merging them means choosing prices.
+7. **Mostly fixed: many articles had few links to them.** Service pages now list their guides from `src/data/serviceGuides.ts`. Articles with three or fewer links fell from 33 to 10.
 8. **The footer logo path is relative** (`Logofg.webp`, not `/Logofg.webp`), so it breaks when someone lands directly on a nested page such as a project or an article.
 9. **A stray file blocks type checking.** `src/pages/gemini-code-1778211886009.ts` causes hundreds of errors that hide real ones. Two other leftovers sit in the root folder: `fineglaze.tsx.txt` and the file whose name starts with `file%3A`.
 

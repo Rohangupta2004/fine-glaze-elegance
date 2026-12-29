@@ -5,6 +5,8 @@ export interface BlogPost {
   metaDescription: string;
   keywords: string | string[];
   date: string;
+  /** Set when the text changes in a meaningful way (YYYY-MM-DD). */
+  updated?: string;
   readTime: string;
   category: string;
   heroImage: string;
@@ -72,8 +74,51 @@ export const blogPosts: Record<string, BlogPost> = {
         body: "Hardware accounts for 25-35% of total project cost. Premium options include concealed floor springs, hydraulic patch fittings, top aluminum U-channels in matte black, brushed brass, or anodized silver. All patch fittings used by Fine Glaze are tested for 500,000 door operation cycles.",
       },
       {
+        heading: "Frameless or Framed Partitions?",
+        body: "Both can look good in an office. The choice usually comes down to sight lines, sound control and budget:",
+        table: {
+          headers: [
+            "Point to compare",
+            "Frameless",
+            "Framed"
+          ],
+          rows: [
+            [
+              "Look",
+              "Continuous glass, minimal metal",
+              "Defined lines, visible frame"
+            ],
+            [
+              "Visibility",
+              "Maximum",
+              "Partly broken by the frame"
+            ],
+            [
+              "Sound control",
+              "Good with correct seals and acoustic glass",
+              "Usually easier to seal well"
+            ],
+            [
+              "Installation",
+              "Needs accurate floor and ceiling levels",
+              "More tolerance on site"
+            ]
+          ]
+        }
+      },
+      {
+        heading: "How Installation Works",
+        list: [
+          "Measure the opening and check floor and ceiling levels.",
+          "Fix the top and bottom channels or patch fittings.",
+          "Position, level and secure the toughened or laminated panels.",
+          "Seal the joints between panels and at walls.",
+          "Hang the doors, then adjust closers and locks."
+        ]
+      },
+      {
         heading: "Get an Expert Glass Partition Quote for Your Office",
-        body: "Fine Glaze provides complete end-to-end office glass partition fabrication and installation in Pune and Mumbai. Call +91 8369233566 or get a free quote for custom BOQ estimates within 24 hours.",
+        body: "Fine Glaze provides complete end-to-end office glass partition fabrication and installation in Pune and Mumbai. Call +91 8369233566 or request a BOQ-based quotation within 48 hours of sending your drawings.",
       },
     ],
   },
@@ -189,71 +234,7 @@ export const blogPosts: Record<string, BlogPost> = {
       },
       {
         heading: "Get an Accurate Structural Glazing Cost Estimate",
-        body: "The rates above are honest market estimates, but your actual cost depends on your building's specific requirements. Fine Glaze provides free site visits, detailed BOQ (Bill of Quantities), and transparent pricing. Explore our full range of [structural glazing services](https://fineglaze.com/structural-glazing) or call +91 8369233566 for a quote within 48 hours.",
-      },
-    ],
-  },
-
-  "unitized-vs-stick-system-curtain-wall": {
-    slug: "unitized-vs-stick-system-curtain-wall",
-    title: "Unitized vs Stick System Curtain Wall: Which is Better?",
-    metaTitle: "Unitized vs Stick System Curtain Wall – Complete Comparison | Fine Glaze",
-    metaDescription: "Detailed comparison of unitized and stick system curtain walls. Learn which system suits your building height, budget, and timeline. Expert guide by Fine Glaze.",
-    keywords: "unitized vs stick system, curtain wall comparison, unitized curtain wall advantages, stick system facade, which curtain wall system, facade system types",
-    date: "2026-03-08",
-    readTime: "6 min read",
-    category: "Technical Guide",
-    heroImage: "/Unitized.webp",
-    excerpt: "Should you choose unitized or stick system for your building? A detailed comparison covering cost, speed, quality, weather resistance, and suitability.",
-    content: [
-      {
-        heading: "The Decision That Shapes Your Entire Facade Project",
-        body: "Unitized vs stick system is the first and most consequential decision in curtain wall specification. Get it right and your project runs smoother, your facade lasts longer, and your client is happier. Get it wrong and you're either overspending by 30% or installing a stick system on a 25-storey building that will leak by year 5.",
-      },
-      {
-        heading: "How Each System Actually Works",
-        body: "Stick system: aluminium mullions and transoms are assembled piece-by-piece on site, then glazed. Every joint is sealed on site in whatever weather shows up. Unitized system: complete floor-to-ceiling panels — glass, frame, seals, all in — are assembled in a factory under controlled conditions, then hoisted and clicked onto building anchors. One panel, one mechanical connection, done.",
-      },
-      {
-        heading: "Head-to-Head Comparison",
-        body: "How the two systems compare across key parameters:",
-        table: {
-          headers: ["Parameter", "Stick System", "Unitized System"],
-          rows: [
-            ["Assembly", "On-site, piece by piece", "Factory-assembled panels"],
-            ["Best For", "Buildings up to 8 floors", "High-rises 10+ floors"],
-            ["Installation Speed", "Slower (sequential)", "40% faster (parallel floors)"],
-            ["Quality Control", "Depends on site conditions", "Factory-controlled precision"],
-            ["Weather Dependency", "High — rain stops work", "Low — install in any weather"],
-            ["Cost (₹/sq ft)", "₹350 – ₹550", "₹650 – ₹1,200"],
-            ["Waterproofing", "Site-applied sealant", "Factory-sealed EPDM gaskets"],
-            ["Long-term Performance", "Good with quality execution", "Excellent — repeatable seal"],
-          ],
-        },
-      },
-      {
-        heading: "The Real Reason Unitized Costs More",
-        body: "What the extra cost actually buys you:",
-        list: [
-          "Factory-sealed EPDM gaskets compressed uniformly — not dependent on site conditions at 3pm on a Friday.",
-          "Parallel installation — while floors 5-10 are being installed, floors 1-4 can be fully occupied. This is worth weeks on your construction programme.",
-          "Zero weather dependency — panels are sealed before they leave the factory. A stick system in monsoon conditions is a waterproofing disaster waiting to happen.",
-          "Easier future replacement — if a panel is damaged 10 years later, you swap one unit. With stick, you're dismantling an entire bay.",
-        ],
-      },
-      {
-        heading: "When Stick System is the Right Call",
-        body: "Stick system isn't inferior — it's appropriate when:",
-        list: [
-          "Building height is under 8 floors and timeline pressure is moderate.",
-          "Budget is constrained and the performance gap doesn't justify the 30-40% premium.",
-          "The design has many non-standard shapes or custom angles — unitized panels need repetitive geometry.",
-          "The project is a renovation where access for panel hoisting is limited.",
-        ],
-      },
-      {
-        heading: "Fine Glaze's Honest Recommendation",
-        body: "For buildings under 8 floors in Maharashtra, stick system with proper engineering and quality silicone delivers excellent performance at 30% lower cost. We've done numerous stick system projects that are still performing reliably after 10+ years. For anything above 10 floors, or where your programme is tight and the building is premium, unitized pays for itself. Contact us for a recommendation specific to your project.",
+        body: "The rates above are honest market estimates, but your actual cost depends on your building's specific requirements. Fine Glaze provides free site visits, detailed BOQ (Bill of Quantities), and transparent pricing. Explore our full range of [structural glazing services](https://fineglaze.com/structural-glazing) or call +91 8369233566 for a quotation within 48 hours of sending your drawings.",
       },
     ],
   },
@@ -629,6 +610,7 @@ export const blogPosts: Record<string, BlogPost> = {
     metaDescription: "Comprehensive ACP vs HPL cladding comparison guide. Detailed price per sq ft, fire safety compliance under NBC 2016, durability, and selection guidance by Fine Glaze.",
     keywords: "ACP vs HPL, ACP vs HPL cladding, aluminium composite panel vs HPL, ACP cladding India, HPL facade, building cladding comparison",
     date: "2026-05-11",
+    updated: "2026-12-29",
     readTime: "6 min read",
     category: "Comparison Guide",
     heroImage: "/Panel.webp",
@@ -670,6 +652,16 @@ export const blogPosts: Record<string, BlogPost> = {
           "Building requires curved columns, rounded bullnoses, or complex reveals — ACP bends easily.",
           "Budget-conscious projects requiring long-lasting PVDF color finishes.",
         ],
+      },
+      {
+        heading: "Fabrication and Finish: What Architects Should Check",
+        list: [
+          "ACP can be routed and folded into columns, returns and curved details, which is its main design advantage.",
+          "HPL is rigid. Curved work needs factory-formed panels and more planning.",
+          "Grooves in ACP must be routed to the correct depth. Poor routing can crack the outer skin at the fold.",
+          "For external ACP, ask for a PVDF finish and the coating warranty. Polyester finishes suit sheltered areas.",
+          "Solid aluminium sheet is a third option where a non-combustible metal panel is required."
+        ]
       },
       {
         heading: "When HPL Cladding is Recommended",
@@ -861,150 +853,6 @@ export const blogPosts: Record<string, BlogPost> = {
     ],
   },
 
-  "acp-vs-hpl-vs-aluminium-composite-technical-guide": {
-    slug: "acp-vs-hpl-vs-aluminium-composite-technical-guide",
-    title: "ACP vs HPL vs Aluminium Composite: A Technical Comparison for Architects",
-    metaTitle: "ACP vs HPL vs Aluminium Composite Technical Guide India | Fine Glaze",
-    metaDescription: "In-depth technical comparison of ACP, HPL, and solid aluminium composite panels for facade architects. Fire performance, structural data, weathering, and specification guidance.",
-    keywords: "ACP HPL aluminium composite comparison architects, facade cladding technical comparison, ACP fire performance, HPL specification guide, aluminium composite panel India",
-    date: "2026-05-05",
-    readTime: "10 min read",
-    category: "Technical White Paper",
-    heroImage: "/Panel.webp",
-    excerpt: "A technical deep-dive for architects and PMCs on specifying ACP, HPL, and solid aluminium composite — covering fire performance, structural properties, weathering data, and selection criteria.",
-    content: [
-      {
-        heading: "The Cladding Decision: What Architects Need to Know",
-        body: "ACP, HPL, and solid aluminium composite all look similar at 50 metres. At the specification stage, they're profoundly different products. Fire performance, structural behaviour, UV resistance, and long-term cost of ownership vary significantly.",
-      },
-      {
-        heading: "Material Properties Comparison",
-        body: "",
-        table: {
-          headers: ["Property", "ACP (FR Core)", "HPL", "Solid Aluminium"],
-          rows: [
-            ["Weight (kg/m²)", "4-5.5", "8-14", "2.7 per mm thickness"],
-            ["Fire Class", "B1 (FR) / A2 (mineral core)", "B-s1-d0 to A2", "A1 — non-combustible"],
-            ["Flexural Strength", "Good — composite action", "Good — resin matrix", "Excellent"],
-            ["Thermal Expansion", "24 × 10⁻⁶ /°C", "20 × 10⁻⁶ /°C", "24 × 10⁻⁶ /°C"],
-            ["UV Resistance (PVDF)", "20+ years", "25+ years inherent", "20+ years"],
-          ],
-        },
-      },
-      {
-        heading: "Fire Performance: The Critical Specification",
-        body: "This is where the materials diverge most significantly:",
-        list: [
-          "PE-Core ACP burns freely, produces toxic smoke. Not acceptable for external cladding above 10m per NBC 2016. Banned in UK post-Grenfell.",
-          "FR-Core ACP: self-extinguishing per ASTM E84 Class B1. Core must contain at least 90% inorganic content — verify with test certificate.",
-          "A2-Core ACP (mineral core): non-combustible mineral fill. Equivalent to HPL fire performance. Price premium: 60-80% over FR core.",
-          "HPL: fire rating depends on specific product — verify the specific test certificate, not just the brand.",
-        ],
-      },
-      {
-        heading: "Weathering and UV Performance",
-        body: "Long-term stability in Indian conditions:",
-        list: [
-          "PVDF (Kynar 500/Hylar 5000) coating on ACP: gold standard. Delta E colour change < 5 units over 10 years. Always specify PVDF, not polyester, for external ACP.",
-          "Polyester coating on ACP: acceptable for sheltered applications. Shows measurable chalking and fade within 5-7 years in direct sun.",
-          "HPL: phenolic resin matrix provides inherent UV stability.",
-          "For coastal installations within 5km of the sea: specify HPL or A2 ACP.",
-        ],
-      },
-      {
-        heading: "Fabrication Considerations",
-        body: "",
-        list: [
-          "ACP can be routed and bent to virtually any shape — columns, curved facades, angled reveals. This is its primary design advantage over HPL.",
-          "HPL is rigid. Curved designs require factory-formed panels at significant premium.",
-          "ACP minimum bend radius: approximately 4× panel thickness.",
-          "CNC routing precision: ACP grooves must be cut to exactly the right depth (1.5× aluminium skin thickness). Under-routing causes cracking; over-routing weakens the panel.",
-        ],
-      },
-      {
-        heading: "Selection Summary for Architects",
-        body: "",
-        table: {
-          headers: ["Building Type", "Recommended Material", "Reason"],
-          rows: [
-            ["Commercial under 15m, budget", "FR-core ACP + PVDF", "Cost-effective, code-compliant"],
-            ["High-rise commercial (15-40m)", "FR-core ACP or HPL", "Verify specific fire requirements"],
-            ["High-rise above 40m or premium", "A2 ACP or HPL A2", "NBC 2016 + safety margin"],
-            ["Hospitals, schools, hotels", "HPL or A2 ACP", "Fire safety priority"],
-            ["Curved / complex geometry", "FR-core ACP", "HPL cannot curve"],
-            ["Coastal, marine environment", "HPL or A2 ACP + SS fixings", "Corrosion resistance"],
-          ],
-        },
-      },
-    ],
-  },
-
-  "spider-glazing-system-guide-india": {
-    slug: "spider-glazing-system-guide-india",
-    title: "Spider Glazing System Guide: Cost & Benefits India",
-    metaTitle: "Spider Glazing System Guide: Cost & Benefits India | Fine Glaze",
-    metaDescription: "Comprehensive spider glazing system guide in India. Detailed price per sq ft (₹800-1800), fitting types, glass thickness, and structural design by Fine Glaze.",
-    keywords: "Spider glazing system, spider glazing India, point fixed glazing, spider fitting glass facade, spider glazing cost India, structural glazing point fixed",
-    date: "2026-04-25",
-    readTime: "9 min read",
-    category: "Technical Guide",
-    heroImage: "/Glazing.webp",
-    excerpt: "Everything you need to know about specifying a spider glazing system in India — fittings, structural support, glass specs, and pricing.",
-    content: [
-      {
-        heading: "Overview of Spider Glazing System Technology",
-        body: "A spider glazing system uses stainless steel point fittings — 'spiders' — bolted directly through glass at four points per panel. Unlike framed structural glazing, the glass appears to float seamlessly with minimal visible framework. This creates dramatic entrance atriums and showroom facades. To explore integrated frameless solutions, visit our [structural glazing contractor](https://fineglaze.com/structural-glazing) page.",
-      },
-      {
-        heading: "Spider Glazing System Fitting Types & Applications",
-        body: "Understanding the primary fitting configurations:",
-        table: {
-          headers: ["Fitting Type", "Arms", "Glass Arrangement", "Best Application"],
-          rows: [
-            ["2-Arm (Fin-supported)", "2", "Glass fins + face glass", "Structural glass walls, lobbies"],
-            ["4-Arm Cruciform", "4", "Corner-shared panels", "Standard spider facades"],
-            ["Single Fixed Arm", "1", "Edge-supported panels", "Glass canopies, overhangs"],
-            ["Swivel/Articulated Head", "Any", "Allows panel rotation", "Curved or inclined facades"],
-          ],
-        },
-      },
-      {
-        heading: "Glass Specification for Spider Glazing System",
-        body: "Because panel loads concentrate at bolt holes, precise glass engineering is essential:",
-        list: [
-          "Minimum thickness: 10mm or 12mm fully toughened glass.",
-          "Heat-soaking (IS 14900) is mandatory to eliminate spontaneous nickel sulphide breakage.",
-          "Laminated glass is required for overhead canopies — explore our [glass skylights & canopies](https://fineglaze.com/skylights-canopies).",
-        ],
-      },
-      {
-        heading: "Structural Support Options for Spider Glazing System",
-        body: "Support options for transferring wind and dead loads:",
-        list: [
-          "Glass Fin System: Vertical structural glass fins carry horizontal wind loads.",
-          "Steel Trusses: For spans exceeding 5 metres in airport terminals and commercial atriums.",
-          "Tension Rods & Cable Nets: High-tech minimalist support structures.",
-        ],
-      },
-      {
-        heading: "Spider Glazing System Cost Breakdown (2026)",
-        body: "Market rates across common configurations in India:",
-        table: {
-          headers: ["System", "Cost (₹/sq ft)", "Includes"],
-          rows: [
-            ["Basic Spider (rod support)", "₹800 – ₹1,200", "Standard SS fittings, 12mm glass, SS rods"],
-            ["Glass Fin System", "₹1,200 – ₹1,800", "Structural glass fins, 15mm panels"],
-            ["Steel Truss + Spider", "₹1,500 – ₹2,500", "Custom steel truss, premium fittings"],
-          ],
-        },
-      },
-      {
-        heading: "Expert Guidance & Site Consultation",
-        body: "Fine Glaze specializes in engineering and installing spider glazing systems for corporate headquarters, 5-star hotels, and airport terminals. Contact our team at info@fineglaze.com or call +91 8369233566 to discuss your project.",
-      },
-    ],
-  },
-
   "acp-sheet-price-per-sq-ft-india-2026": {
     slug: "acp-sheet-price-per-sq-ft-india-2026",
     title: "ACP Sheet Price Per Sq Ft in India (2026 Complete Rate List)",
@@ -1149,7 +997,7 @@ export const blogPosts: Record<string, BlogPost> = {
       },
       {
         heading: "Get a Transparent Quote",
-        body: "Fine Glaze provides BOQ-based quotations with itemised material, labour, and overhead costs — no bundled lump sums that hide substitutions. Call +91 8369233566 for a free site assessment and quotation within 48 hours.",
+        body: "Fine Glaze provides BOQ-based quotations with itemised material, labour, and overhead costs — no bundled lump sums that hide substitutions. Call +91 8369233566 for a free site assessment, with a quotation within 48 hours of measurement.",
       },
     ],
   },
@@ -1421,47 +1269,6 @@ export const blogPosts: Record<string, BlogPost> = {
       { heading: "What Goes Wrong When GCs Handle Facade", body: "The failures we see most often:", list: ["Leakage at year 2-3 — site-applied sealant by untrained labour, no drainage design, blocked weep holes.", "Glass breakage from wrong specification — standard annealed glass instead of toughened.", "Aluminium corrosion by year 5 — standard anodising instead of marine-grade near the coast.", "Delayed handover — GC underestimated glass lead time (3-4 weeks), didn't allow for drawing approval cycle."] },
       { heading: "When a General Contractor Can Handle It", body: "GC-led facade work is appropriate when:", list: ["Building is 2-3 floors max with simple windows only — no structural glazing.", "The GC has a dedicated in-house facade division (rare).", "Budget is the absolute primary constraint and some performance compromise is accepted."] },
       { heading: "How Fine Glaze Works With Your GC", body: "We don't compete with general contractors — we work alongside them as the specialist facade subcontractor. We coordinate with the architect for shop drawings, manage our own fabrication timeline, and provide independent testing and certification at handover. Call +91 8369233566 to discuss how we can integrate with your project team." }
-    ]
-  },
-
-  "leed-igbc-facade-requirements-india": {
-    slug: "leed-igbc-facade-requirements-india",
-    title: "LEED & IGBC Facade Requirements for Indian Buildings (2026 Guide)",
-    metaTitle: "LEED IGBC Facade Requirements India | Green Building Glass Guide – Fine Glaze",
-    metaDescription: "Complete guide to LEED and IGBC facade requirements for Indian buildings. Glass U-values, SHGC limits, VLT requirements, and energy-compliant facade specifications.",
-    keywords: "LEED facade requirements India, IGBC green building facade, SHGC glass India, U value glass facade, ECBC facade compliance, green building glass specification",
-    date: "2026-04-01",
-    readTime: "8 min read",
-    category: "Technical Guide",
-    heroImage: "/Glazing.webp",
-    excerpt: "What glass and facade specs does your building need for LEED or IGBC certification in India? Complete 2026 compliance guide.",
-    content: [
-      { heading: "The Facade's Outsized Role in Green Building Ratings", body: "The facade is responsible for 40-60% of a commercial building's thermal load. This makes it the single most impactful element for energy performance credits in LEED and IGBC. Yet it's often the last thing specified and the first thing value-engineered. Getting facade specification right from the start is cheaper than trying to recover LEED points through more expensive HVAC upgrades." },
-      { heading: "ECBC 2017 Minimum Requirements", body: "", table: { headers: ["Parameter", "ECBC Compliant", "ECBC+", "Super ECBC"], rows: [["Wall U-Value (W/m²K)", "≤ 0.40", "≤ 0.34", "≤ 0.22"], ["Glass SHGC (S/W facades)", "≤ 0.27", "≤ 0.25", "≤ 0.20"], ["Glass U-Value (W/m²K)", "≤ 3.30", "≤ 2.20", "≤ 1.80"], ["Window-Wall Ratio (WWR)", "≤ 40%", "≤ 40%", "≤ 40%"]] } },
-      { heading: "LEED v4.1 Energy Credits: How Facade Affects Scoring", body: "", list: ["EAp2 (Minimum Energy Performance) — Mandatory prerequisite. Facade must meet ECBC or ASHRAE 90.1 minimum.", "EAc1 (Optimize Energy Performance) — Up to 18 points. Optimised facade typically contributes 3-6 points.", "IEQc7 (Daylight) — Glass with VLT above 0.40 is essential. Dark reflective glass kills this credit.", "IEQc8 (Quality Views) — Glass area and VLT affect this credit."] },
-      { heading: "Recommended Specs by Indian City", body: "", table: { headers: ["City / Zone", "Recommended Glass", "Target SHGC", "Target U-Value"], rows: [["Pune (Warm Humid)", "DGU Low-E Solar Control", "0.22-0.27", "1.4-1.8 W/m²K"], ["Mumbai (Warm Humid)", "DGU Low-E + Laminated outer", "0.20-0.25", "1.3-1.7 W/m²K"], ["Delhi (Composite)", "DGU Low-E Triple Silver", "0.18-0.23", "1.1-1.5 W/m²K"], ["Bangalore (Temperate)", "DGU Low-E Neutral", "0.25-0.32", "1.6-2.0 W/m²K"]] } },
-      { heading: "5 Mistakes That Cost Projects Their LEED Rating", body: "", list: ["Dark reflective glass with VLT below 0.20 — eliminates IEQc7 Daylight credit entirely.", "Standard aluminium profiles without thermal break — creates thermal bridge at every frame.", "WWR above 40% without compensating glass spec.", "Substituting Low-E glass after contract award — 'equivalent' generic coatings have inferior selectivity.", "Late facade specification changes — typically costs ₹3-8 lakh in consultant fees and 4-6 weeks."] },
-      { heading: "Fine Glaze Green Building Experience", body: "Fine Glaze works with LEED consultants from early design stage. We provide glass manufacturer's performance data, participate in energy modelling reviews, and supply LEED documentation package at handover. We've worked on LEED Gold and Platinum projects for Embassy REIT and IT park developers. Call +91 8369233566 for a green building facade consultation." }
-    ]
-  },
-
-  "glass-facade-waterproofing-leakage-solutions-india": {
-    slug: "glass-facade-waterproofing-leakage-solutions-india",
-    title: "Glass Facade Waterproofing & Leakage Solutions in India (Complete Guide)",
-    metaTitle: "Glass Facade Waterproofing India | Leakage Solutions Guide – Fine Glaze",
-    metaDescription: "Complete guide to glass facade waterproofing and leakage repair in India. Common causes, repair costs, sealant options, and preventive measures for monsoon-prone buildings.",
-    keywords: "glass facade waterproofing, facade leakage repair India, curtain wall water leakage, facade waterproofing cost",
-    date: "2026-03-15",
-    readTime: "7 min read",
-    category: "Maintenance Guide",
-    heroImage: "/Amc1.webp",
-    excerpt: "Why does your glass facade leak? A complete guide to waterproofing, leakage diagnosis, repair methods, and costs for Indian buildings.",
-    content: [
-      { heading: "Why Indian Building Facades Leak", body: "Facade leakage is epidemic in Indian commercial buildings. Not because the materials are bad — the same silicone and aluminium profiles perform perfectly in Europe. The problem is how they're installed: sealant applied in monsoon humidity, drainage holes never cleared, perimeter gaps left unsealed because the GC's schedule was behind." },
-      { heading: "The 7 Causes — In Order of Frequency", body: "Based on our diagnostic work across 200+ buildings:", list: ["Sealant Failure (40% of cases) — Weather sealant degrades after 7-10 years in Indian UV. First sign: white chalking. Fix before it fails — re-caulking costs ₹25-45/rft. Waiting costs ₹1-3 lakh in interior water damage.", "Drain Hole Blockage (20%) — Construction dust and bird nesting materials block weep holes inside mullions. Water backs up, corrodes the aluminium, and finds its way inside. Clear every 6 months.", "Perimeter Firestop Gap (15%) — The joint between the curtain wall and slab edge is often left unsealed. Water runs in during monsoon and exits at the ceiling inside.", "Gasket Compression Loss (10%) — EPDM gaskets lose elasticity after 8-12 years.", "Anchor Point Leakage (8%) — Improperly sealed anchor bolt penetrations.", "Original Design Deficiency (5%) — Inadequate drainage design.", "Building Structural Movement (2%) — Sway or settlement exceeding the facade's movement capacity."] },
-      { heading: "Repair Methods and Realistic Costs", body: "", table: { headers: ["Repair Method", "Cost", "Durability", "When to Use"], rows: [["Re-caulking (Sealant)", "₹25 – ₹45/rft", "8-12 years", "Deteriorated weather sealant — most common fix"], ["Drain Hole Clearing", "₹5,000 – ₹15,000/floor", "Permanent if done regularly", "Blocked weep holes"], ["EPDM Gasket Replacement", "₹30 – ₹60/rft", "10-15 years", "Aged, compressed gaskets"], ["Perimeter Firestop Repair", "₹50 – ₹80/rft", "15+ years", "Slab-to-facade junction leakage"], ["Structural Silicone Re-bonding", "₹80 – ₹150/rft", "15-20 years", "Structural glazing bond failure"]] } },
-      { heading: "Pre-Monsoon Waterproofing Checklist", body: "Complete this before June every year:", list: ["Clear all drain weep holes on every floor.", "Inspect all external sealant joints visually — white chalking or gaps mean re-caulking needed.", "Check the perimeter firestop at slab junctions — if missing, emergency fix before monsoon.", "Test drainage by running a hose at each bay for 5 minutes.", "For high-rise buildings: rope access inspection of the full facade by a qualified inspector."] },
-      { heading: "Fine Glaze Waterproofing Services", body: "Fine Glaze provides facade waterproofing diagnosis and repair in Pune and Mumbai. Work at height is supervised by our safety officer with harness, lifeline and anchorage on every elevation. We use DOWSIL silicones (or the approved equivalent) with the manufacturer's product warranty, and provide written diagnosis reports before any repair work starts. Call +91 8369233566 for a free facade leakage inspection." }
     ]
   },
 
@@ -1849,7 +1656,7 @@ export const blogPosts: Record<string, BlogPost> = {
         "facade systems india",
         "structural glazing cost"
     ],
-    "date": "May 29, 2026",
+    "date": "2026-05-29",
     "readTime": "6 min read",
     "category": "Comparison",
     "heroImage": "/projects/embassy-techzone-41-2.webp",
@@ -3254,84 +3061,13 @@ export const blogPosts: Record<string, BlogPost> = {
       }
     ]
   },
-  "double-glazing-vs-triple-glazing-india-guide": {
-    slug: "double-glazing-vs-triple-glazing-india-guide",
-    title: "Double Glazing vs. Triple Glazing: Which is Better for Indian Climates?",
-    metaTitle: "Double Glazing vs Triple Glazing India | Cost & Benefits Guide 2026",
-    metaDescription: "Comparing double and triple glazing for Indian homes and offices. Learn about U-values, SHGC, noise reduction, and cost-effectiveness in hot climates.",
-    keywords: ["double glazing india", "triple glazing cost india", "energy efficient glass", "soundproof windows india", "facade glazing types"],
-    date: "2026-06-15",
-    readTime: "8 min read",
-    category: "Comparison",
-    heroImage: "/projects/leela-hotel-50-2.webp",
-    excerpt: "Choosing between double and triple glazing can be confusing. While triple glazing offers superior insulation, is it worth the extra cost in India's tropical climate? We break down the technical differences, costs, and performance metrics.",
-    content: [
-      {
-        heading: "Introduction to High-Performance Glazing",
-        body: "As energy costs rise and urban noise pollution increases in Indian cities like Mumbai, Delhi, and Bangalore, the demand for high-performance glazing has skyrocketed. Standard single-pane glass is no longer sufficient for modern commercial or residential buildings. Today, the choice often boils down to Double Glazed Units (DGU) or Triple Glazed Units (TGU).",
-      },
-      {
-        heading: "What is Double Glazing (DGU)?",
-        body: "Double glazing consists of two panes of glass separated by a spacer bar and a layer of air or inert gas (like Argon). This creates an insulating barrier that significantly reduces heat transfer compared to single glazing. In India, DGUs are the industry standard for modern office buildings and premium residences.",
-      },
-      {
-        heading: "What is Triple Glazing (TGU)?",
-        body: "Triple glazing adds a third pane of glass and a second insulating cavity. While common in extremely cold climates like Northern Europe or Canada, its adoption in India is growing for specific high-end applications where maximum thermal or acoustic insulation is required.",
-      },
-      {
-        heading: "Technical Comparison: DGU vs. TGU",
-        table: [
-          ["Feature", "Double Glazing (DGU)", "Triple Glazing (TGU)"],
-          ["U-Value (W/m\u00b2K)", "1.6 to 2.8", "0.8 to 1.2"],
-          ["SHGC (Solar Heat Gain)", "0.25 to 0.50", "0.20 to 0.40"],
-          ["Noise Reduction", "30-35 dB", "38-45 dB"],
-          ["Weight", "Standard", "50% Heavier"],
-          ["Relative Cost", "Baseline (1x)", "1.5x to 2x"],
-        ],
-      },
-      {
-        heading: "The Indian Context: Heat vs. Cold",
-        body: "In cold climates, the primary goal is to keep heat *in*. In India, the primary goal is to keep solar heat *out*. This is where the Solar Heat Gain Coefficient (SHGC) becomes more critical than the U-value. While triple glazing offers a lower U-value, a well-configured double glazed unit with high-performance Low-E coating can often achieve similar SHGC results at a much lower cost.",
-      },
-      {
-        heading: "Acoustic Performance: Silencing the City",
-        body: "If your building is located near a busy highway, airport, or railway station, triple glazing offers a distinct advantage. The extra pane and cavity provide superior sound dampening, especially when combined with laminated glass of varying thicknesses (asymmetric glazing).",
-      },
-      {
-        heading: "Key Benefits of Upgrading",
-        list: [
-          "Significant reduction in monthly air conditioning bills.",
-          "Enhanced comfort by eliminating 'hot spots' near windows.",
-          "Reduced condensation during monsoon and winter months.",
-          "Increased property value and LEED/IGBC rating points.",
-          "Superior security due to multiple layers of toughened glass.",
-        ],
-      },
-      {
-        heading: "Weight and Structural Considerations",
-        body: "Triple glazing is significantly heavier than double glazing. This requires stronger aluminium profiles and more robust hardware (hinges and rollers). When retrofitting or designing a new facade, the structural load of TGU must be accounted for in the curtain wall engineering.",
-      },
-      {
-        heading: "Cost-Benefit Analysis",
-        body: "For most commercial projects in India, Double Glazing (DGU) provides the best 'bang for your buck.' The incremental energy savings of triple glazing often take 15-20 years to pay back the initial cost difference. However, for luxury villas or recording studios where silence is paramount, triple glazing is a worthy investment.",
-      },
-      {
-        heading: "Conclusion: Making the Right Choice",
-        body: "The right choice depends on your specific location, budget, and noise environment. For 90% of Indian applications, a high-performance DGU with Argon gas and Low-E coating is the optimal solution.",
-      },
-      {
-        heading: "Expert Facade Solutions by Fine Glaze",
-        body: "At Fine Glaze, we specialize in designing and installing high-performance glazing systems tailored to the Indian climate. Whether you need standard DGUs for an office complex or specialized acoustic triple glazing for a luxury residence, our team provides end-to-end support from engineering to installation.\n\nContact us today for a consultation:\nEmail: info@fineglaze.com\nPhone: +91 8369233566\nWebsite: www.fineglaze.com",
-      },
-    ],
-  },
   "glass-skylight-design-benefits-india": {
   "slug": "glass-skylight-design-benefits-india",
   "title": "Glass Skylight Design: Benefits, Types, and Cost in India",
   "metaTitle": "Glass Skylight Design & Cost Guide India | Fine Glaze",
   "metaDescription": "Explore the benefits of glass skylights for Indian homes and offices. Learn about types, energy efficiency, and installation costs in 2026.",
   "keywords": "glass skylight india, skylight cost india, roof glazing, natural lighting solutions, architectural glass india",
-  "date": "June 16, 2026",
+  "date": "2026-06-16",
   "readTime": "7 min read",
   "category": "Technical Guide",
   "heroImage": "/projects/salsette-27-32-2.webp",
@@ -3539,102 +3275,6 @@ export const blogPosts: Record<string, BlogPost> = {
         {
             "heading": "Partner with Fine Glaze for Your Facade Needs",
             "body": "At Fine Glaze, we specialize in high-quality facade solutions, from new installations to complex refurbishments. Our team of experts ensures that your building's exterior is safe, efficient, and visually stunning.\n\nContact us today for a facade audit or a project quote:\n\nEmail: info@fineglaze.com\nPhone: +91 8369233566\nWebsite: www.fineglaze.com"
-        }
-    ]
-},
-    "frameless-glass-partition-systems-modern-offices-india": {
-    "slug": "frameless-glass-partition-systems-modern-offices-india",
-    "title": "Frameless Glass Partition Systems: A Guide for Modern Offices in India",
-    "metaTitle": "Frameless Glass Partition Systems for Offices in India | Fine Glaze",
-    "metaDescription": "Explore the benefits, types, and costs of frameless glass partition systems for modern office interiors in India. Enhance aesthetics and acoustics with Fine Glaze.",
-    "keywords": "frameless glass partition, office glazing india, glass partition cost, acoustic glass partitions, interior glazing, office interior design india",
-    "date": "2026-06-18",
-    "readTime": "6 min read",
-    "category": "Technical Guide",
-    "heroImage": "/projects/mittal-house-49-1.webp",
-    "excerpt": "Frameless glass partitions are transforming Indian office spaces by combining transparency with sophisticated design. Learn about the technical specifications and benefits of these systems.",
-    "content": [
-        {
-            "heading": "The Rise of Open-Plan Offices with Glass Partitions",
-            "body": "Modern office design in India is shifting away from cubicles towards open, collaborative spaces. Frameless glass partitions play a crucial role in this transition, providing the necessary acoustic privacy without sacrificing the feeling of openness and natural light."
-        },
-        {
-            "heading": "Key Benefits of Frameless Glass Systems",
-            "body": "Unlike traditional framed systems, frameless partitions use minimal hardware, creating a seamless 'all-glass' look. This enhances the aesthetic appeal of the workspace while making it appear larger and more professional."
-        },
-        {
-            "heading": "Technical Specifications: Glass Types",
-            "body": "Safety is paramount in interior glazing. Most frameless partitions use 10mm or 12mm toughened (tempered) glass. For enhanced safety or acoustic performance, laminated glass is often recommended.",
-            "list": [
-                "Toughened Glass: High strength and safety.",
-                "Laminated Glass: Superior acoustic insulation and UV protection.",
-                "Frosted/Dusted Glass: Provides privacy while maintaining light flow.",
-                "Switchable Smart Glass: Instant privacy at the flick of a switch."
-            ]
-        },
-        {
-            "heading": "Acoustic Performance in Office Environments",
-            "body": "One of the primary concerns in office design is noise control. Frameless glass partitions, when installed with high-quality seals and acoustic glass, can achieve significant sound reduction (Rw) ratings, ensuring quiet meeting rooms and focused work areas."
-        },
-        {
-            "heading": "Comparison: Frameless vs. Framed Partitions",
-            "body": "Choosing between frameless and framed systems depends on the desired look and budget.",
-            "table": [
-                [
-                    "Feature",
-                    "Frameless Partition",
-                    "Framed Partition"
-                ],
-                [
-                    "Aesthetics",
-                    "Seamless, Modern",
-                    "Industrial, Defined"
-                ],
-                [
-                    "Visibility",
-                    "Maximum",
-                    "Partial"
-                ],
-                [
-                    "Acoustics",
-                    "Good (with seals)",
-                    "Excellent"
-                ],
-                [
-                    "Cost",
-                    "Higher",
-                    "Moderate"
-                ],
-                [
-                    "Installation",
-                    "Specialized",
-                    "Standard"
-                ]
-            ]
-        },
-        {
-            "heading": "Hardware and Fittings",
-            "body": "The 'frameless' look is achieved using slimline top and bottom tracks (U-channels) or patch fittings. High-quality stainless steel or aluminum hardware ensures durability and smooth operation of glass doors."
-        },
-        {
-            "heading": "Installation Process in India",
-            "body": "The installation involves precise site measurement, followed by the fixing of tracks, glass positioning, and application of clear silicone or dry joints between glass panels to maintain the seamless look."
-        },
-        {
-            "heading": "Maintenance and Durability",
-            "body": "Glass partitions are low-maintenance and do not age like wooden or gypsum walls. Regular cleaning with standard glass cleaners keeps them looking brand new for years."
-        },
-        {
-            "heading": "Cost Considerations in 2026",
-            "body": "The cost of frameless glass partitions in India typically ranges from \u20b9450 to \u20b9850 per sq. ft., depending on the glass thickness, type of hardware, and complexity of the installation."
-        },
-        {
-            "heading": "Conclusion",
-            "body": "Frameless glass partitions are an investment in your company's image and employee productivity. They create a bright, modern, and efficient work environment that reflects a forward-thinking corporate culture."
-        },
-        {
-            "heading": "Transform Your Office with Fine Glaze",
-            "body": "Fine Glaze specializes in premium interior glazing solutions across India. From design to expert installation, we ensure your office partitions meet the highest standards of safety and aesthetics.\\n\\nContact us for a consultation:\\n\\nEmail: info@fineglaze.com\\nPhone: +91 8369233566\\nWebsite: www.fineglaze.com"
         }
     ]
 },
@@ -3985,6 +3625,48 @@ export const blogPosts: Record<string, BlogPost> = {
       "heading": "Key Components of a Spider Glazing System",
       "body": "A typical spider glazing assembly consists of four main elements: the glass panels (usually toughened or laminated), the spider fittings (stainless steel arms), the routels (the bolts connecting the glass to the spider), and the support structure (which can be steel pipes, glass fins, or tension cables)."
     },
+      {
+        heading: "Spider Fitting Types and Where They Suit",
+        body: "The fitting is chosen for the glass arrangement and the support behind it:",
+        table: {
+          headers: [
+            "Fitting type",
+            "Glass arrangement",
+            "Typical use"
+          ],
+          rows: [
+            [
+              "2-arm, fin-supported",
+              "Glass fins behind face glass",
+              "Structural glass walls and lobbies"
+            ],
+            [
+              "4-arm cruciform",
+              "Four panels meeting at a corner",
+              "Standard spider facades"
+            ],
+            [
+              "Single fixed arm",
+              "Edge-supported panels",
+              "Glass canopies and overhangs"
+            ],
+            [
+              "Swivel or articulated head",
+              "Panels that need rotation",
+              "Curved or inclined facades"
+            ]
+          ]
+        }
+      },
+      {
+        heading: "Structural Support Options",
+        body: "The support behind the glass carries wind and dead load back to the building. The structural engineer confirms the choice for each project:",
+        list: [
+          "Glass fins: vertical structural glass ribs that resist wind load with the least visual interruption.",
+          "Steel trusses: used for taller or wider spans such as atriums and terminals.",
+          "Tension rods and cable nets: a lighter-looking structure that needs suitable anchorage in the main frame."
+        ]
+      },
     {
       "heading": "Advantages of Spider Glazing",
       "list": [
@@ -4134,7 +3816,20 @@ export const blogPosts: Record<string, BlogPost> = {
     {
       "heading": "When to Specify Unitized Over Stick Systems",
       "body": "Specify Unitized Curtain Walls if your project has a tight handover deadline, exceeds 20 storeys, or faces heavy monsoon weather. Specify Stick Systems if floor-to-floor heights vary drastically, facade spans are non-repetitive, or site crane access is severely restricted."
-    }
+    },
+      {
+        heading: "How Each System Is Built",
+        body: "In a stick system, aluminium mullions and transoms are assembled piece by piece on site and then glazed, so every joint is sealed in site conditions. In a unitized system, complete panels with glass, frame and seals are assembled in a workshop, then lifted and hooked onto anchors already fixed to the building."
+      },
+      {
+        heading: "When a Stick System Is the Right Call",
+        body: "Stick construction is not a lesser choice. It suits projects where:",
+        list: [
+          "The building is low-rise and the programme is not driven by enclosure speed.",
+          "The elevation has many non-standard shapes or angles, so panels would not repeat.",
+          "The work is a renovation with limited access for hoisting large panels."
+        ]
+      }
   ]
 },
   "double-glazed-units-dgu-vs-triple-glazing-commercial-facade-india": {
@@ -4203,7 +3898,15 @@ export const blogPosts: Record<string, BlogPost> = {
     {
       "heading": "Acoustic Insulation for Urban Metro Corridors",
       "body": "Commercial towers situated along heavy traffic arteries or metro corridors require acoustic attenuation exceeding 40 dB. Combining acoustic PVB laminates on the outer pane with an asymmetrical inner pane (e.g., 8.76mm acoustic lam + 16A + 6mm toughened) cancels resonant sound frequencies, creating whisper-quiet corporate work environments."
-    }
+    },
+      {
+        heading: "Heat Gain Matters More Than Heat Loss in India",
+        body: "In cold climates glazing is chosen to keep heat in, so U-value leads the decision. In most Indian cities the main job is to keep solar heat out, which makes the Solar Heat Gain Coefficient (SHGC) just as important. A double glazed unit with a suitable low-E coating can often control solar heat well without the third pane."
+      },
+      {
+        heading: "Weight and Structural Considerations",
+        body: "A third pane makes the unit heavier. That affects aluminium profile size, brackets, hinges, rollers and lifting. If triple glazing is being considered, its weight should be included in the facade engineering from the start, especially on a retrofit."
+      }
   ]
 },
   "structural-glazing-cost-per-sq-ft-india-2026-price-guide": {
@@ -4376,7 +4079,19 @@ export const blogPosts: Record<string, BlogPost> = {
     {
       "heading": "Permanent Remedial Waterproofing Protocol",
       "body": "Temporary silicone patching over dirty joints fails within months. Fine Glaze executes a 5-step remedial protocol: 100% mechanical removal of old sealant, solvent wipe with two-rag method, insertion of closed-cell polyethylene backing rod, application of substrate primer, and tooling of high-movement neutral weather silicone (e.g., Dowsil 789 / SikaHyflex 250)."
-    }
+    },
+      {
+        heading: "Pre-Monsoon Waterproofing Checklist",
+        body: "Complete these checks before June each year:",
+        list: [
+          "Clear the drain (weep) holes on every floor.",
+          "Look over external sealant joints. White chalking, cracks or gaps mean re-caulking is due.",
+          "Check the perimeter joint where the facade meets each floor slab.",
+          "Run a hose at sample bays and watch how the water drains.",
+          "On high-rise buildings, arrange a rope-access inspection by trained people.",
+          "Record each defect with a photo and location so repairs can be tracked."
+        ]
+      }
   ]
 },
   "system-aluminium-windows-vs-conventional-sliding-fenestration-cost": {

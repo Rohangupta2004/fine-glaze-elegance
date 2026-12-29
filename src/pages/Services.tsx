@@ -1,3 +1,5 @@
+import { ServiceGuides } from "@/components/ServiceGuides";
+import { company } from "@/data/company";
 import { Layout } from "@/components/layout/Layout";
 import { Link } from "react-router-dom";
 import {
@@ -23,7 +25,7 @@ import { Button } from "@/components/ui/button";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import { cn } from "@/lib/utils";
 import SEO from "@/components/SEO";
-import { breadcrumbSchema } from "@/lib/schema";
+import { breadcrumbSchema, BUSINESS_REF } from "@/lib/schema";
 
 /* ================= SERVICES DATA ================= */
 const services = [
@@ -278,11 +280,8 @@ export default function Services() {
           "@context": "https://schema.org",
           "@type": "Service",
           "name": "Facade & Glazing Services",
-          "provider": {
-            "@type": "LocalBusiness",
-            "name": "Fine Glaze",
-            "areaServed": ["Pune", "Mumbai", "Maharashtra"],
-          },
+          "provider": BUSINESS_REF,
+          "areaServed": ["Pune", "Mumbai", "Maharashtra"],
           "description":
             "Full-range facade & glazing services including curtain walls, structural glazing, ACP cladding, glass railings, skylights, louvers, partitions, and AMC maintenance in Pune & Mumbai.",
         }}
@@ -590,6 +589,8 @@ export default function Services() {
         </div>
       </section>
 
+      <ServiceGuides path="/services" />
+
       {/* ==================== CTA ==================== */}
       <section
         className="py-24 text-white text-center"
@@ -606,7 +607,7 @@ export default function Services() {
           </h2>
           <p className="text-white/80 text-lg mb-8">
             Get a free consultation and custom quote for your facade project.
-            Our engineering team responds within 24 hours.
+            Our engineering team replies {company.promises.reply}.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link to="/contact">

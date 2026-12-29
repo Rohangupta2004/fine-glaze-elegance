@@ -1,5 +1,5 @@
 import { defineConfig, type Plugin } from "vite";
-import { readFileSync } from "node:fs";
+import { readFileSync, rmSync, writeFileSync } from "node:fs";
 import react from "@vitejs/plugin-react-swc";
 import path from "path";
 import { componentTagger } from "lovable-tagger";
@@ -101,11 +101,20 @@ export default defineConfig(({ mode }) => ({
         '/acp-aluminium-cladding', '/glass-railings', '/maintenance-services',
         '/skylights-canopies', '/aluminium-louvers', '/glass-partitions',
         '/privacy-policy', '/terms-of-service',
+        // Becomes dist/404.html in onFinished below.
+        '/404',
         // Generated lists
         ...blogUrls,
         ...projectUrls,
         ...staticSeoUrls
       ];
+    },
+    // The host serves dist/404.html, with a real 404 status, for every unknown address.
+    onFinished(dir) {
+      const nested = path.join(dir, "404", "index.html");
+      const html = readFileSync(nested, "utf8").replace(/<meta name="robots" content="index[^>]*>/, "");
+      writeFileSync(path.join(dir, "404.html"), html);
+      rmSync(path.dirname(nested), { recursive: true });
     },
   },
 }));

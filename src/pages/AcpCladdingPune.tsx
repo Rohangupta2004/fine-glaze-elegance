@@ -1,3 +1,4 @@
+import { BUSINESS_REF } from "@/lib/schema";
 import SEO from "@/components/SEO";
 import { RelatedProjects } from "@/components/RelatedProjects";
 import { Layout } from "@/components/layout/Layout";
@@ -11,19 +12,7 @@ export default function AcpCladdingPune() {
     "@context": "https://schema.org",
     "@type": "Service",
     "name": "ACP Cladding Contractor in Pune",
-    "provider": {
-      "@type": "LocalBusiness",
-      "name": "Fine Glaze",
-      "@id": "https://fineglaze.com",
-      "url": "https://fineglaze.com",
-      "telephone": "+91-8369233566",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Pune",
-        "addressRegion": "Maharashtra",
-        "addressCountry": "IN"
-      }
-    },
+    "provider": BUSINESS_REF,
     "areaServed": [
       { "@type": "City", "name": "Pune" },
       { "@type": "City", "name": "Mumbai" },

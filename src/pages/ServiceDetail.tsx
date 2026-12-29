@@ -1,3 +1,4 @@
+import { ORG_REF } from "@/lib/schema";
 import { useState } from "react";
 import { useParams, Navigate, Link } from "react-router-dom";
 import { Layout } from "@/components/layout/Layout";
@@ -287,7 +288,7 @@ export default function ServiceDetail() {
       "@type": "Service",
       name: serviceData.label,
       description: serviceData.extendedDesc,
-      provider: { "@type": "Organization", name: "Fine Glaze" },
+      provider: ORG_REF,
       areaServed: { "@type": "State", name: "Maharashtra" },
     },
     {

@@ -1,3 +1,4 @@
+import { BUSINESS_REF } from "@/lib/schema";
 import SEO from "@/components/SEO";
 import { RelatedProjects } from "@/components/RelatedProjects";
 import { Layout } from "@/components/layout/Layout";
@@ -11,19 +12,7 @@ export default function FacadeContractorThane() {
     "@context": "https://schema.org",
     "@type": "Service",
     "name": "Facade Contractor in Thane",
-    "provider": {
-      "@type": "LocalBusiness",
-      "name": "Fine Glaze",
-      "@id": "https://fineglaze.com",
-      "url": "https://fineglaze.com",
-      "telephone": "+91-8369233566",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Pune",
-        "addressRegion": "Maharashtra",
-        "addressCountry": "IN"
-      }
-    },
+    "provider": BUSINESS_REF,
     "areaServed": [{ "@type": "City", "name": "Thane" }, { "@type": "State", "name": "Maharashtra" }],
     "description": "Facade contractor in Thane. Curtain walls, ACP cladding, structural glazing & glass railings for Thane's residential and commercial buildings. Free site visit."
   };

@@ -3,7 +3,7 @@
     "title": "Unitized vs Stick Curtain Walls: Selection & Cost",
     "metaTitle": "Unitized vs Stick Curtain Walls: Selection & Cost | Fine Glaze",
     "metaDescription": "Compare unitized and stick curtain walls by assembly, access, programme and scope. Use our specification checklist to compare facade quotations in India.",
-    "updated": "2026-10-21",
+    "updated": "2026-12-29",
     "terms": [
       "unitized curtain wall",
       "stick curtain wall",
@@ -69,7 +69,7 @@
     "title": "DGU vs Triple Glazing: Performance & Selection",
     "metaTitle": "DGU vs Triple Glazing: Performance & Selection | Fine Glaze",
     "metaDescription": "Understand DGU and triple glazing, U-value, SHGC and acoustic glass. Compare full glazing specifications before selecting a commercial facade system.",
-    "updated": "2026-10-21",
+    "updated": "2026-12-29",
     "terms": [
       "double glazing",
       "DGU glass",
@@ -308,7 +308,7 @@
     "title": "Facade Water Leakage: Diagnosis & Repair Guide",
     "metaTitle": "Facade Water Leakage: Diagnosis & Repair Guide | Fine Glaze",
     "metaDescription": "Find the causes of glass facade leaks, sealant failure and blocked drainage. Use a practical investigation and repair checklist before the next monsoon.",
-    "updated": "2026-10-21",
+    "updated": "2026-12-29",
     "terms": [
       "facade water leakage",
       "curtain wall waterproofing",
@@ -676,7 +676,7 @@
     "title": "Sustainable Facades: ECBC, ECSBC & Design Choices",
     "metaTitle": "Sustainable Facades: ECBC, ECSBC & Design Choices | Fine Glaze",
     "metaDescription": "Coordinate solar control, daylight, glazing and thermal bridges for sustainable facades. Understand ECBC, ECSBC and project-specific green-building requirements.",
-    "updated": "2026-10-21",
+    "updated": "2026-12-29",
     "terms": [
       "sustainable facade design",
       "ECBC facade",
@@ -756,6 +756,17 @@
       {
         "heading": "Build a documented facade specification",
         "body": "Record the required U-values, solar and visible-light properties, air and water performance, materials and installation details. Have the responsible designer establish the values and verify compliance for the actual project rather than using universal numbers from an article."
+      },
+      {
+        "heading": "Common facade mistakes on green building projects",
+        "body": "These problems are easier to prevent at design stage than to correct later:",
+        "list": [
+          "Choosing very dark reflective glass that cuts heat but leaves too little daylight inside.",
+          "Using standard aluminium frames without a thermal break where the energy model assumes one.",
+          "Increasing the glass area without changing the glass specification.",
+          "Accepting an 'equivalent' coated glass after the order without comparing its SHGC, U-value and light transmission.",
+          "Changing the facade specification late, after the energy calculations are complete."
+        ]
       }
     ]
   },
@@ -763,7 +774,7 @@
     "title": "Office Glass Partitions: Cost & Acoustic Choices",
     "metaTitle": "Office Glass Partitions: Cost & Acoustic Choices | Fine Glaze",
     "metaDescription": "Choose frameless office glass partitions by privacy, acoustics, doors and hardware. Compare glass build-ups and installed scope using our quote checklist.",
-    "updated": "2026-10-21",
+    "updated": "2026-12-29",
     "terms": [
       "frameless office glass partitions",
       "acoustic glass partition",
@@ -890,7 +901,7 @@
     "title": "Spider Glazing: Fittings, Glass & Design Guide",
     "metaTitle": "Spider Glazing: Fittings, Glass & Design Guide | Fine Glaze",
     "metaDescription": "Understand point-supported spider glazing, glass fins, fittings and movement. Use a project checklist to compare atrium, entrance and canopy proposals.",
-    "updated": "2026-10-21",
+    "updated": "2026-12-29",
     "terms": [
       "spider glazing",
       "point-supported glass",

@@ -1,3 +1,4 @@
+import { BUSINESS_REF } from "@/lib/schema";
 import SEO from "@/components/SEO";
 import { Layout } from "@/components/layout/Layout";
 import { CTASection } from "@/components/home/CTASection";
@@ -10,19 +11,7 @@ export default function MallFacade() {
     "@context": "https://schema.org",
     "@type": "Service",
     "name": "Shopping Mall Facade Contractor India",
-    "provider": {
-      "@type": "LocalBusiness",
-      "name": "Fine Glaze",
-      "@id": "https://fineglaze.com",
-      "url": "https://fineglaze.com",
-      "telephone": "+91-8369233566",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Pune",
-        "addressRegion": "Maharashtra",
-        "addressCountry": "IN"
-      }
-    },
+    "provider": BUSINESS_REF,
     "areaServed": [
       { "@type": "City", "name": "Pune" },
       { "@type": "City", "name": "Mumbai" },

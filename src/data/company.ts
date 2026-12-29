@@ -42,6 +42,15 @@ export const company = {
   },
   hours: { days: "Monday – Saturday", opens: "09:00", closes: "18:00" },
 
+  /**
+   * Reply and quotation times, confirmed by the business in December 2026.
+   * Use these everywhere instead of typing a time into a page.
+   */
+  promises: {
+    reply: "within 1 working day",
+    quotation: "within 48 hours of receiving your drawings or site measurements",
+  },
+
   fabricationUnit: {
     location: "Pisoli, Pune",
     areaSqft: "~2,500 sq ft",

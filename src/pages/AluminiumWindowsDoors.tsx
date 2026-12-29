@@ -1,3 +1,4 @@
+import { ServiceGuides } from "@/components/ServiceGuides";
 import { buttonVariants } from "@/components/ui/button";
 import { useState } from "react";
 import { Link } from "react-router-dom";
@@ -323,6 +324,8 @@ export default function AluminiumWindowsDoors() {
           </div>
         </div>
       </section>
+
+      <ServiceGuides path="/aluminium-windows-doors" />
 
       {/* CTA */}
       <section className="py-16 bg-amber-500">

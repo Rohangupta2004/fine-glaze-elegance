@@ -5,6 +5,7 @@ import { Route, Routes } from "react-router-dom";
 import { StaticRouter } from "react-router-dom/server";
 import { HelmetProvider } from "react-helmet-async";
 import { blogPostsList } from "@/data/blog";
+import { getArticleVisual } from "@/data/articleVisuals";
 import { getArticleEnhancement, normalizeArticleSections, normalizeArticleTable } from "@/lib/articleSeo";
 import BlogArticle from "./BlogArticle";
 
@@ -32,10 +33,11 @@ describe("crawlable article output", () => {
       expect(container.querySelector("#quick-answer")?.textContent).toBe(content.question);
       expect(container.querySelectorAll("#article-questions details")).toHaveLength(3);
       expect(container.querySelectorAll("#references a")).toHaveLength(content.sources.length);
-      expect(container.querySelectorAll('img[src$="-explainer-v1.svg"]')).toHaveLength(1);
+      expect(container.querySelectorAll('img[src$="-explainer-v1.svg"]')).toHaveLength(getArticleVisual(post.slug) ? 1 : 0);
     } else {
       expect(container.querySelector("#article-questions")).toBeNull();
     }
+    expect(container.textContent).not.toMatch(/\]\((https?:|\/)/);
     const helmet = (context as { helmet: { script: { toString(): string }; link: { toString(): string } } }).helmet;
     const head = document.createElement("div"); head.innerHTML = helmet.script.toString();
     const schemas = Array.from(head.querySelectorAll('script[type="application/ld+json"]')).map((script) => JSON.parse(script.textContent!));

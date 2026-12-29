@@ -1,5 +1,8 @@
+import { BUSINESS_REF } from "@/lib/schema";
+import { company } from "@/data/company";
 import { useState } from "react";
 import { RelatedProjects } from "@/components/RelatedProjects";
+import { ServiceGuides } from "@/components/ServiceGuides";
 import { Link } from "react-router-dom";
 import { ServiceQuickOverview } from "@/components/service/ServiceQuickOverview";
 import {
@@ -10,7 +13,6 @@ import {
   Clock,
   Award,
   Wrench,
-  Star,
   CheckCircle2,
   Phone,
   Mail,
@@ -151,20 +153,7 @@ export default function CurtainWall() {
     "@type": "Service",
     name: "Curtain Wall Manufacturers & Glazing Systems",
     serviceType: "Curtain Wall Manufacturing & Installation",
-    provider: {
-      "@type": "LocalBusiness",
-      name: "Fine Glaze",
-      "@id": "https://fineglaze.com",
-      url: "https://fineglaze.com",
-      telephone: "+91-8369233566",
-      priceRange: "₹₹₹",
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "Pune",
-        addressRegion: "Maharashtra",
-        addressCountry: "IN",
-      },
-    },
+    provider: BUSINESS_REF,
     areaServed: [
       { "@type": "City", name: "Pune" },
       { "@type": "City", name: "Mumbai" },
@@ -293,11 +282,7 @@ export default function CurtainWall() {
             className="flex items-center gap-1.5 mt-4 animate-fade-in-up"
             style={{ animationDelay: "0.4s" }}
           >
-            <div className="flex">
-              {[...Array(5)].map((_, i) => (
-                <Star key={i} size={12} className="text-amber-400 fill-amber-400" />
-              ))}
-            </div>
+            <Award size={15} className="text-amber-400" aria-hidden="true" />
             <span className="text-white/50 text-xs font-medium ml-0.5">
               Embassy REIT Best Vendor 2024 · 16 Documented Projects
             </span>
@@ -567,7 +552,7 @@ export default function CurtainWall() {
               Request a Curtain Wall Quotation
             </h2>
             <p className="text-stone-300 text-base md:text-lg max-w-2xl mx-auto mb-10 leading-relaxed">
-              Planning a commercial facade, office tower, or IT park in Pune, Mumbai, or Navi Mumbai? Receive a detailed BOQ, structural feasibility assessment, and glass specification options within 48 hours.
+              Planning a commercial facade, office tower, or IT park in Pune, Mumbai, or Navi Mumbai? Receive a detailed BOQ, structural feasibility assessment, and glass specification options {company.promises.quotation}.
             </p>
 
             <div className="grid md:grid-cols-3 gap-4 max-w-2xl mx-auto mb-10">
@@ -619,7 +604,7 @@ export default function CurtainWall() {
               />
               <FAQItem
                 q="How do I request a quotation for a commercial curtain wall project?"
-                a="You can request a quotation by uploading your project drawings or BOQ on our contact page, calling +91 8369233566, or emailing info@fineglaze.com. We provide comprehensive estimates within 48 hours."
+                a="You can request a quotation by uploading your project drawings or BOQ on our contact page, calling +91 8369233566, or emailing info@fineglaze.com. We send a written quotation within 48 hours of receiving your drawings or site measurements."
               />
               <FAQItem
                 q="Do you install structural glazing and ACP cladding alongside curtain walls?"
@@ -679,6 +664,7 @@ export default function CurtainWall() {
 
       {/* ════════════ CTA ════════════ */}
       <RelatedProjects heading="Curtain wall & glazing projects" keywords={["curtain", "glazing"]} />
+      <ServiceGuides path="/curtain-wall-systems" />
       <CTASection />
     </Layout>
   );

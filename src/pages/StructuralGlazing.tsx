@@ -1,5 +1,7 @@
+import { BUSINESS_REF } from "@/lib/schema";
 import SEO from "@/components/SEO";
 import { RelatedProjects } from "@/components/RelatedProjects";
+import { ServiceGuides } from "@/components/ServiceGuides";
 import { Layout } from "@/components/layout/Layout";
 import { CTASection } from "@/components/home/CTASection";
 import { ServiceQuickOverview } from "@/components/service/ServiceQuickOverview";
@@ -13,7 +15,6 @@ import {
   Clock,
   Award,
   Wrench,
-  Star,
 } from "lucide-react";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import { cn } from "@/lib/utils";
@@ -147,20 +148,7 @@ export default function StructuralGlazing() {
     "@type": "Service",
     name: "Structural Glazing Systems",
     serviceType: "Structural Glazing Installation",
-    provider: {
-      "@type": "LocalBusiness",
-      name: "Fine Glaze",
-      "@id": "https://fineglaze.com",
-      url: "https://fineglaze.com",
-      telephone: "+91-8369233566",
-      priceRange: "₹₹₹",
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "Pune",
-        addressRegion: "Maharashtra",
-        addressCountry: "IN",
-      },
-    },
+    provider: BUSINESS_REF,
     areaServed: [
       { "@type": "City", name: "Pune" },
       { "@type": "City", name: "Mumbai" },
@@ -285,11 +273,7 @@ export default function StructuralGlazing() {
             className="flex items-center gap-1.5 mt-4 animate-fade-in-up"
             style={{ animationDelay: "0.4s" }}
           >
-            <div className="flex">
-              {[...Array(5)].map((_, i) => (
-                <Star key={i} size={12} className="text-amber-400 fill-amber-400" />
-              ))}
-            </div>
+            <Award size={15} className="text-amber-400" aria-hidden="true" />
             <span className="text-amber-400 text-xs font-semibold ml-0.5">
               Embassy REIT Best Vendor 2024 · 16 Documented Projects
             </span>
@@ -724,6 +708,7 @@ export default function StructuralGlazing() {
           CTA
           ════════════════════════════════════════════════════ */}
       <RelatedProjects heading="Glazing projects we have delivered" keywords={["glazing", "spider", "glass door"]} />
+      <ServiceGuides path="/structural-glazing" />
       <CTASection />
     </Layout>
   );
