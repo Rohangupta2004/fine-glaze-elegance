@@ -1,5 +1,6 @@
 import type { ArticleBlock, BlogPost, Section } from "@/data/blog";
 import editorialData from "@/data/articleEnhancements.json";
+import { sharesServicePage } from "@/data/serviceGuides";
 
 export interface ArticleEnhancement {
   title: string;
@@ -60,10 +61,13 @@ export function articleKeywords(post: BlogPost, enhancement?: ArticleEnhancement
 export function relatedArticles(post: BlogPost, all: BlogPost[], enhancement?: ArticleEnhancement): BlogPost[] {
   const preferred = enhancement?.relatedSlugs ?? [];
   const terms = new Set(articleKeywords(post, enhancement).flatMap((term) => term.toLowerCase().split(/\W+/)).filter((term) => term.length > 3));
-  return all.filter((candidate) => candidate.slug !== post.slug).map((candidate, index) => {
+  // Near-ties go to the next articles in the list, so links spread over every article instead of the first few.
+  const position = all.findIndex((candidate) => candidate.slug === post.slug);
+  const distance = (index: number) => (index - position + all.length) % all.length;
+  return all.filter((candidate) => candidate.slug !== post.slug).map((candidate) => {
     const rank = preferred.indexOf(candidate.slug);
     const matchingTerms = articleKeywords(candidate, getArticleEnhancement(candidate.slug)).join(" ").toLowerCase().split(/\W+/).filter((term) => terms.has(term)).length;
-    return { candidate, score: rank >= 0 ? 1000 - rank : matchingTerms + (candidate.category === post.category ? 5 : 0), index };
+    return { candidate, score: rank >= 0 ? 1000 - rank : Math.min(matchingTerms, 4) + (sharesServicePage(candidate.slug, post.slug) ? 8 : 0), index: distance(all.indexOf(candidate)) };
   }).sort((a, b) => b.score - a.score || a.index - b.index).slice(0, 3).map(({ candidate }) => candidate);
 }
 
@@ -80,7 +84,7 @@ export function buildArticleSchemas(post: BlogPost, imageUrl: string, enhancemen
     description: enhancement?.metaDescription ?? post.metaDescription,
     image: { "@type": "ImageObject", url: imageUrl, ...(dimensions ? { width: dimensions.width, height: dimensions.height } : {}) },
     datePublished: `${post.date}T00:00:00+05:30`,
-    dateModified: `${enhancement?.updated ?? post.date}T00:00:00+05:30`,
+    dateModified: `${enhancement?.updated ?? post.updated ?? post.date}T00:00:00+05:30`,
     inLanguage: "en-IN",
     articleSection: post.category,
     keywords: articleKeywords(post, enhancement),

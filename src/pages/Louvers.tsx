@@ -1,5 +1,7 @@
+import { BUSINESS_REF } from "@/lib/schema";
 import SEO from "@/components/SEO";
 import { RelatedProjects } from "@/components/RelatedProjects";
+import { ServiceGuides } from "@/components/ServiceGuides";
 import { Layout } from "@/components/layout/Layout";
 import { CTASection } from "@/components/home/CTASection";
 import { Link } from "react-router-dom";
@@ -12,7 +14,6 @@ import {
   Clock,
   Award,
   Wrench,
-  Star,
 } from "lucide-react";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import { cn } from "@/lib/utils";
@@ -145,20 +146,7 @@ export default function Louvers() {
     "@type": "Service",
     name: "Aluminium Louver & Sun Shading Systems",
     serviceType: "Aluminium Louver Installation",
-    provider: {
-      "@type": "LocalBusiness",
-      name: "Fine Glaze",
-      "@id": "https://fineglaze.com",
-      url: "https://fineglaze.com",
-      telephone: "+91-8369233566",
-      priceRange: "₹₹₹",
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "Pune",
-        addressRegion: "Maharashtra",
-        addressCountry: "IN",
-      },
-    },
+    provider: BUSINESS_REF,
     areaServed: [
       { "@type": "City", name: "Pune" },
       { "@type": "City", name: "Mumbai" },
@@ -288,11 +276,7 @@ export default function Louvers() {
             className="flex items-center gap-1.5 mt-4 animate-fade-in-up"
             style={{ animationDelay: "0.4s" }}
           >
-            <div className="flex">
-              {[...Array(5)].map((_, i) => (
-                <Star key={i} size={12} className="text-amber-400 fill-amber-400" />
-              ))}
-            </div>
+            <Award size={15} className="text-amber-400" aria-hidden="true" />
             <span className="text-white/50 text-xs font-medium ml-0.5">
               Embassy REIT Best Vendor 2024 · 16 Documented Projects
             </span>
@@ -680,6 +664,7 @@ export default function Louvers() {
 
       {/* ════════════ CTA ════════════ */}
       <RelatedProjects heading="Louver projects" keywords={["louver", "louvre", "fins"]} />
+      <ServiceGuides path="/aluminium-louvers" />
       <CTASection />
     </Layout>
   );

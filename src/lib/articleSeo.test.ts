@@ -13,8 +13,19 @@ describe("article search data", () => {
     expect(shell).not.toContain("SEO Fallback: Crawlable content");
   });
 
-  it("enhances the same 15 articles as the image update with valid references", () => {
-    expect(Object.keys(articleEnhancements).sort()).toEqual(blogPostsList.slice(0, 15).map((post) => post.slug).sort());
+  it("gives every new article an answer, questions and sources", () => {
+    const missing = blogPostsList.filter((post) => post.date >= "2026-06-22" && !articleEnhancements[post.slug]).map((post) => post.slug);
+    expect(missing).toEqual([]);
+    // "May 29, 2026" style dates show as "Invalid Date" and break the structured data.
+    expect(blogPostsList.filter((post) => !/^\d{4}-\d{2}-\d{2}$/.test(post.date)).map((post) => post.slug)).toEqual([]);
+  });
+
+  it("publishes no prices in new articles until the price list is approved", () => {
+    const priced = blogPostsList.filter((post) => post.date > "2026-12-29" && /₹|\bRs\.?\s?\d|\bINR\b/.test(JSON.stringify([post, articleEnhancements[post.slug]])));
+    expect(priced.map((post) => post.slug)).toEqual([]);
+  });
+
+  it("keeps enhanced articles complete, with valid references", () => {
     for (const [slug, content] of Object.entries(articleEnhancements)) {
       expect(blogPosts[slug]).toBeDefined();
       expect(content.metaTitle.length).toBeLessThanOrEqual(85);
@@ -65,7 +76,7 @@ describe("article search data", () => {
     const [article, breadcrumbs] = buildArticleSchemas(post, "https://fineglaze.com/example.webp", content, { width: 1600, height: 900 });
     expect(article["@type"]).toBe("BlogPosting");
     expect(article.datePublished).toBe(`${post.date}T00:00:00+05:30`);
-    expect(article.dateModified).toBe("2026-10-21T00:00:00+05:30");
+    expect(article.dateModified).toBe(`${content.updated}T00:00:00+05:30`);
     expect(article.citation).toEqual(content.sources.map((source) => source.url));
     expect(article.mainEntityOfPage["@id"]).toBe(`https://fineglaze.com/blog/${post.slug}`);
     expect(breadcrumbs.itemListElement[2].name).toBe(content.title);

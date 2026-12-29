@@ -1,3 +1,4 @@
+import { company } from "@/data/company";
 import { useEffect, useState } from "react";
 import { trackEvent } from "@/lib/analytics";
 import {
@@ -126,7 +127,7 @@ export function QuoteModal({
 
       setIsSubmitted(true);
       trackEvent("generate_lead", { form: source, project_type: selectedProjectType, city: formData.city });
-      toast.success("Quote request submitted! We will contact you within 2 business hours.");
+      toast.success(`Quote request submitted. We will contact you ${company.promises.reply}.`);
     } catch {
       // Fallback: Redirect to WhatsApp directly so quote is never lost
       window.open(`https://wa.me/918369233566?text=${waMsg}`, "_blank");
@@ -329,7 +330,7 @@ export function QuoteModal({
               Thank you, {formData.name || "Customer"}!
             </h3>
             <p className="text-stone-600 text-sm max-w-sm mx-auto leading-relaxed">
-              Your quote request for <strong>{formData.projectType}</strong> ({formData.city}) has been received. Our senior facade engineering team will review your specifications and contact you within <strong>2 business hours</strong>.
+              Your quote request for <strong>{formData.projectType}</strong> ({formData.city}) has been received. Our senior facade engineering team will review your specifications and contact you within <strong>1 working day</strong>.
             </p>
             <Button
               variant="outline"

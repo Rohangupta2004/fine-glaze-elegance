@@ -1,4 +1,8 @@
-import { useParams, Link, Navigate } from "react-router-dom";
+import { company } from "@/data/company";
+import { useParams, Link } from "react-router-dom";
+import NotFound from "./NotFound";
+import { InlineLinks } from "@/components/InlineLinks";
+import { articleServiceLinks } from "@/data/serviceGuides";
 import { Layout } from "@/components/layout/Layout";
 import { blogPosts, blogPostsList } from "@/data/blog";
 import { useBlogImages } from "@/hooks/useBlogImages";
@@ -13,7 +17,7 @@ export default function BlogArticle() {
   const { getHeroImage } = useBlogImages();
   const post = slug ? blogPosts[slug] : undefined;
 
-  if (!post) return <Navigate to="/blog" replace />;
+  if (!post) return <NotFound />;
 
   const heroImg = getHeroImage(post.slug, post.heroImage);
   const visual = getArticleVisual(post.slug);
@@ -26,26 +30,8 @@ export default function BlogArticle() {
   const related = relatedArticles(post, blogPostsList, enhancement);
   const formatDate = (date: string) => new Date(`${date}T00:00:00+05:30`).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Kolkata" });
 
-  const seoLinks = [
-    {
-      title: 'Structural Glazing Services',
-      href: '/structural-glazing'
-    },
-    {
-      title: 'Curtain Wall Systems',
-      href: '/curtain-wall-systems'
-    },
-    {
-      title: 'ACP Aluminium Cladding',
-      href: '/acp-aluminium-cladding'
-    },
-    {
-      title: 'Facade Contractor in Pune',
-      href: '/facade-contractor-pune'
-    }
-  ];
-
-  const serviceLinks = enhancement?.serviceLinks ?? seoLinks.map((link) => ({ label: link.title, href: link.href }));
+  const serviceLinks = enhancement?.serviceLinks ?? articleServiceLinks(post.slug);
+  const updated = enhancement?.updated ?? post.updated;
 
   return (
     <Layout>
@@ -89,7 +75,7 @@ export default function BlogArticle() {
           <div className="flex flex-wrap gap-x-4 gap-y-2 text-sm text-muted-foreground mb-6">
             <Link to="/about" rel="author" className="font-medium text-foreground hover:text-primary">By Fine Glaze</Link>
             <span>Published <time dateTime={post.date}>{formatDate(post.date)}</time></span>
-            {enhancement && <span>Updated <time dateTime={enhancement.updated}>{formatDate(enhancement.updated)}</time></span>}
+            {updated && <span>Updated <time dateTime={updated}>{formatDate(updated)}</time></span>}
           </div>
 
           {enhancement && (
@@ -136,7 +122,7 @@ export default function BlogArticle() {
                 </h2>
 
                 {(Array.isArray(section.body) ? section.body : section.body ? [section.body] : []).map((paragraph, paragraphIndex) => (
-                  <p key={paragraphIndex} className="text-base md:text-lg text-foreground/80 leading-[1.85] mb-4">{paragraph.replace(/\\n/g, " ")}</p>
+                  <p key={paragraphIndex} className="text-base md:text-lg text-foreground/80 leading-[1.85] mb-4"><InlineLinks text={paragraph.replace(/\\n/g, " ")} /></p>
                 ))}
 
                 {(() => {
@@ -165,7 +151,7 @@ export default function BlogArticle() {
                         <span className="text-amber-600 font-bold mt-0.5 shrink-0">
                           {li + 1}.
                         </span>
-                        <span>{item}</span>
+                        <span><InlineLinks text={item} /></span>
                       </li>
                     ))}
                   </ul>
@@ -251,7 +237,7 @@ export default function BlogArticle() {
               Need Help With Your Facade Project?
             </h3>
             <p className="text-slate-400 mb-5 text-sm">
-              Free site visit & quotation — our team responds within 24 hours.
+              Free site visit & quotation — our team replies {company.promises.reply}.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
               <Link to="/contact">

@@ -1,3 +1,4 @@
+import { company } from "@/data/company";
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { fadeUp, slideLeft, slideRight, stagger, viewport } from "@/hooks/useMotion";
@@ -16,7 +17,6 @@ import {
   Send,
   CheckCircle2,
   PhoneCall,
-  Star,
   ArrowRight,
   Phone,
   Mail,
@@ -156,7 +156,7 @@ export const ContactFormSection = () => {
             Start Your Project Today
           </h2>
           <p className="mt-3 text-stone-500 text-sm md:text-base max-w-lg mx-auto leading-relaxed">
-            Free site consultation. Detailed quote within 24 hours.
+            Written quotation {company.promises.quotation}.
           </p>
         </motion.div>
 
@@ -193,7 +193,7 @@ export const ContactFormSection = () => {
                     </h3>
                     <p className="text-stone-500 text-sm max-w-md mx-auto">
                       Thank you. Our team will review your inquiry and get back
-                      to you within 1 business hour during working hours.
+                      to you {company.promises.reply}.
                     </p>
                     <Button
                       variant="outline"
@@ -373,25 +373,20 @@ export const ContactFormSection = () => {
                     </div>
 
                     {/* Social proof nudge */}
-                    <div className="flex items-center justify-center gap-3 pt-1">
-                      <div className="flex items-center gap-0.5">
-                        {[...Array(5)].map((_, i) => (
-                          <Star
-                            key={i}
-                            size={12}
-                            className="fill-amber-400 text-amber-400"
-                          />
-                        ))}
-                      </div>
-                      <p className="text-[11px] text-stone-500">
-                        5-Star Rated on Google · Trusted by Embassy REIT,
-                        LTIMindtree & more
-                      </p>
-                    </div>
+                    <p className="pt-1 text-center text-xs text-stone-500">
+                      Clients include Embassy REIT, L&amp;T Construction and Jindal Stainless.{" "}
+                      <a
+                        href={company.address.mapsUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-semibold text-stone-700 underline underline-offset-2 hover:text-amber-700"
+                      >
+                        Read our Google reviews
+                      </a>
+                    </p>
 
                     <p className="text-[11px] text-stone-400 text-center">
-                      We'll never share your information. Expect a reply within
-                      1 business hour.
+                      We'll never share your information. Expect a reply {company.promises.reply}.
                     </p>
                   </form>
                 )}
@@ -410,7 +405,7 @@ export const ContactFormSection = () => {
                 Why Reach Out
               </p>
               <h3 className="text-lg font-bold text-stone-900 mb-4">
-                We respond within 1 business hour.
+                We reply {company.promises.reply}.
               </h3>
               <p className="text-stone-500 text-sm leading-relaxed mb-5">
                 No automated replies — you'll speak directly with our
@@ -423,8 +418,8 @@ export const ContactFormSection = () => {
                     sub: "Our engineers visit at no cost",
                   },
                   {
-                    text: "Written proposal in 48 hours",
-                    sub: "Transparent scope, specs & pricing",
+                    text: "Written quotation in 48 hours",
+                    sub: "After we receive drawings or site measurements",
                   },
                   {
                     text: "No obligation",
@@ -477,7 +472,7 @@ export const ContactFormSection = () => {
                 <div>
                   <p className="text-sm font-semibold">info@fineglaze.com</p>
                   <p className="text-[10px] text-stone-400">
-                    We reply within 1 hour
+                    We reply {company.promises.reply}
                   </p>
                 </div>
               </a>
@@ -499,7 +494,7 @@ export const ContactFormSection = () => {
               {[
                 { num: "16", label: "Projects" },
                 { num: "11+ yrs", label: "Founder exp." },
-                { num: "<1hr", label: "Response" },
+                { num: "1 day", label: "Reply time" },
               ].map((s) => (
                 <div
                   key={s.label}

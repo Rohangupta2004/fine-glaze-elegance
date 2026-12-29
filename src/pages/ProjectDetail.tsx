@@ -1,5 +1,7 @@
+import { ORG_REF } from "@/lib/schema";
 import { projectSummaries } from "@/data/projectPresentation";
-import { useParams, Link, Navigate } from "react-router-dom";
+import { useParams, Link } from "react-router-dom";
+import NotFound from "./NotFound";
 import { Layout } from "@/components/layout/Layout";
 import { useProject } from "@/hooks/useProjects";
 import { Helmet } from "react-helmet-async";
@@ -30,7 +32,7 @@ const ProjectDetail = () => {
   }
 
   if (!project) {
-    return <Navigate to="/portfolio" replace />;
+    return <NotFound />;
   }
 
   const summary = projectSummaries[project.slug] ?? project.scope;
@@ -58,20 +60,7 @@ const ProjectDetail = () => {
         "addressCountry": "IN",
       },
     },
-    "creator": {
-      "@type": "Organization",
-      "name": "Fine Glaze",
-      "url": "https://fineglaze.com",
-      "telephone": "+91-8369233566",
-      "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "A3 LW-13, Pragati Serene Building, Sr.No.2, HDFC Bank Chowk, Plot B, Autadwadi Handewadi, Mahadev Wadi, Mohammed Wadi",
-        "addressLocality": "Pune",
-        "addressRegion": "Maharashtra",
-        "postalCode": "411060",
-        "addressCountry": "IN",
-      },
-    },
+    "creator": ORG_REF,
     "client": project.client,
     "about": project.scope,
     ...(project.isAwardWinner && project.award

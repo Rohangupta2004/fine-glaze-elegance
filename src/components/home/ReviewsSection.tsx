@@ -1,4 +1,4 @@
-import { Star, ExternalLink } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import { motion } from "framer-motion";
 import { fadeUp, scaleUp, stagger, viewport } from "@/hooks/useMotion";
 import { company, whatsappHref } from "@/data/company";
@@ -49,11 +49,6 @@ export const ReviewsSection = () => {
           >
             <GoogleIcon />
             <div>
-              <div className="flex gap-0.5 mb-0.5" aria-hidden="true">
-                {[1, 2, 3, 4, 5].map((i) => (
-                  <Star key={i} size={12} className="fill-amber-400 text-amber-400" />
-                ))}
-              </div>
               <p className="text-sm font-semibold text-foreground">Read our Google reviews</p>
             </div>
             <ExternalLink size={13} className="text-muted-foreground ml-1" />

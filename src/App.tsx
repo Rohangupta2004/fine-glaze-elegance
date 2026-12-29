@@ -182,6 +182,7 @@ export const routes = [
       { path: "inspection", element: <L><InspectionDashboard /></L> },
       { path: "inspection/new", element: <L><InspectionNew /></L> },
       { path: "inspection/:id", element: <L><InspectionView /></L> },
+      { path: "404", element: <L><NotFound /></L> },
       { path: "*", element: <L><NotFound /></L> }
     ]
   }

@@ -36,9 +36,10 @@ Goal: when someone in Pune or Mumbai searches for a facade, glazing or window co
 4. **GA4.** Mark `contact_call`, `contact_whatsapp` and `generate_lead` as key events; link GA4 to Search Console.
 5. **Real photos.** ~50 stock (Unsplash) images still sit inside service pages. Replace them with site photos. From every site: before / during / after, 10 photos, one short vertical video.
 6. **Citations** with the identical name, address and phone: LinkedIn company page, IndiaMART, Justdial, Sulekha, TradeIndia, Bing Places, Apple Business Connect.
-7. **Business decisions waiting:** price ranges, site-labour mobilisation (profile says both 50 and 540), response-time promise (site says "within 1 hour" in one place and "2 business hours" in another), free site visit/inspection, written warranty, ISO status (update the site the day certification is granted).
+7. **Business decisions waiting:** price ranges, site-labour mobilisation (profile says both 50 and 540), free site visit/inspection, written warranty, ISO status (update the site the day certification is granted).
 
 ## Content rhythm (quality over volume)
+- At most one new article a week, following `docs/ARTICLE_PLAYBOOK.md`.
 - One real case study a month: the problem, our scope, photos, the client's words.
 - Update the facade leakage / monsoon pages every April–May, when those searches peak.
 - Enrich the Pune and Mumbai pages with the projects actually done there.

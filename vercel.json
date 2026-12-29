@@ -250,11 +250,50 @@
       "source": "/services/:service/:city",
       "destination": "/services",
       "permanent": true
+    },
+    {
+      "source": "/blog/spider-glazing-system-guide-india",
+      "destination": "/blog/spider-glazing-systems-benefits-cost-india",
+      "permanent": true
+    },
+    {
+      "source": "/blog/unitized-vs-stick-system-curtain-wall",
+      "destination": "/blog/unitized-vs-stick-curtain-wall-systems-cost-comparison-india-2026",
+      "permanent": true
+    },
+    {
+      "source": "/blog/double-glazing-vs-triple-glazing-india-guide",
+      "destination": "/blog/double-glazed-units-dgu-vs-triple-glazing-commercial-facade-india",
+      "permanent": true
+    },
+    {
+      "source": "/blog/frameless-glass-partition-systems-modern-offices-india",
+      "destination": "/blog/frameless-glass-office-partitions-cost-design-guide-2026",
+      "permanent": true
+    },
+    {
+      "source": "/blog/glass-facade-waterproofing-leakage-solutions-india",
+      "destination": "/blog/facade-water-leakage-rectification-monsoon-waterproofing-guide-india",
+      "permanent": true
+    },
+    {
+      "source": "/blog/leed-igbc-facade-requirements-india",
+      "destination": "/blog/sustainable-green-building-facade-design-leed-igbc-ecbc-compliance-india",
+      "permanent": true
+    },
+    {
+      "source": "/blog/acp-vs-hpl-vs-aluminium-composite-technical-guide",
+      "destination": "/blog/acp-vs-hpl-cladding-comparison",
+      "permanent": true
     }
   ],
   "rewrites": [
     {
-      "source": "/((?!.*\\.).*)",
+      "source": "/:page(admin|portal|projects-qr|dev|inspection)",
+      "destination": "/"
+    },
+    {
+      "source": "/inspection/:id",
       "destination": "/"
     }
   ]

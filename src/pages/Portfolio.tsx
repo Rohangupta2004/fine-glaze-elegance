@@ -7,7 +7,7 @@ import { projectsData } from "@/data/projects";
 import { Link } from "react-router-dom";
 import { MapPin, ArrowRight, Calendar, User } from "lucide-react";
 import SEO from "@/components/SEO";
-import { breadcrumbSchema } from "@/lib/schema";
+import { breadcrumbSchema, BUSINESS_REF, ORG_REF } from "@/lib/schema";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import { cn } from "@/lib/utils";
 import { AnimatedNumber } from "@/components/common/AnimatedNumber";
@@ -58,28 +58,14 @@ const portfolioSchema = {
   description:
     "Landmark facade projects delivered across Maharashtra — curtain walls, structural glazing, ACP cladding, and glass railings.",
   url: "https://fineglaze.com/portfolio",
-  provider: {
-    "@type": "LocalBusiness",
-    name: "Fine Glaze",
-    url: "https://fineglaze.com",
-    telephone: "+91-8369233566",
-    address: {
-      "@type": "PostalAddress",
-      streetAddress:
-        "A3 LW-13, Pragati Serene Building, Sr.No.2, HDFC Bank Chowk, Plot B, Autadwadi Handewadi, Mahadev Wadi, Mohammed Wadi",
-      addressLocality: "Pune",
-      addressRegion: "Maharashtra",
-      postalCode: "411060",
-      addressCountry: "IN",
-    },
-  },
+  provider: BUSINESS_REF,
   hasPart: staticProjects.map((p) => ({
     "@type": "CreativeWork",
     name: p.title,
     description: p.scope,
     locationCreated: { "@type": "Place", name: p.location },
     dateCreated: p.year,
-    creator: { "@type": "Organization", name: "Fine Glaze" },
+    creator: ORG_REF,
     url: `https://fineglaze.com/project/${p.slug}`,
     image: `https://fineglaze.com${p.image}`,
     genre:
