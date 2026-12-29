@@ -34,11 +34,6 @@ const GlassPartitions = lazy(() => import("./pages/GlassPartitions"));
 
 const Portal = lazy(() => import("./pages/Portal"));
 const Admin = lazy(() => import("./pages/Admin"));
-const AdminImages = lazy(() => import("./pages/AdminImages"));
-const AdminLogos = lazy(() => import("./pages/AdminLogos"));
-const AdminBlogImages = lazy(() => import("./pages/AdminBlogImages"));
-const AdminMedia = lazy(() => import("./pages/AdminMedia"));
-const AdminSiteContent = lazy(() => import("./pages/AdminSiteContent"));
 const FAQ = lazy(() => import("./pages/FAQ"));
 
 const Blog = lazy(() => import("./pages/Blog"));
@@ -142,11 +137,6 @@ export const routes = [
       { path: "services/acp-cladding", element: <Navigate to="/acp-aluminium-cladding" replace /> },
       { path: "portal", element: <L><Portal /></L> },
       { path: "admin", element: <L><Admin /></L> },
-      { path: "admin/images", element: <L><AdminImages /></L> },
-      { path: "admin/logos", element: <L><AdminLogos /></L> },
-      { path: "admin/blog-images", element: <L><AdminBlogImages /></L> },
-      { path: "admin/media", element: <L><AdminMedia /></L> },
-      { path: "admin/content", element: <L><AdminSiteContent /></L> },
       { path: "faq", element: <L><FAQ /></L> },
       { path: "blog", element: <L><Blog /></L> },
       { path: "blog/:slug", element: <L><BlogArticle /></L> },

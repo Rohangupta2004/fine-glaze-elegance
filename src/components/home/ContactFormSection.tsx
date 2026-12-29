@@ -18,9 +18,6 @@ import {
   PhoneCall,
   Star,
   ArrowRight,
-  Phone,
-  Mail,
-  Clock,
 } from "lucide-react";
 import { toast } from "sonner";
 import { supabase, isSupabaseConfigured } from "@/lib/supabase";
@@ -455,9 +452,7 @@ export const ContactFormSection = () => {
                 href="tel:+918369233566"
                 className="flex items-center gap-3 text-stone-700 hover:text-amber-700 transition-colors group"
               >
-                <div className="w-9 h-9 bg-amber-50 group-hover:bg-amber-100 flex items-center justify-center shrink-0 transition-colors">
-                  <Phone size={16} className="text-amber-600" />
-                </div>
+                <img src="/icons/contact-phone.webp" alt="" width="48" height="48" loading="lazy" className="h-12 w-12 shrink-0 object-contain" />
                 <div>
                   <p className="text-sm font-semibold">+91 83692 33566</p>
                   <p className="text-[10px] text-stone-400">
@@ -469,9 +464,7 @@ export const ContactFormSection = () => {
                 href="mailto:info@fineglaze.com"
                 className="flex items-center gap-3 text-stone-700 hover:text-amber-700 transition-colors group"
               >
-                <div className="w-9 h-9 bg-amber-50 group-hover:bg-amber-100 flex items-center justify-center shrink-0 transition-colors">
-                  <Mail size={16} className="text-amber-600" />
-                </div>
+                <img src="/icons/contact-email.webp" alt="" width="48" height="48" loading="lazy" className="h-12 w-12 shrink-0 object-contain" />
                 <div>
                   <p className="text-sm font-semibold">info@fineglaze.com</p>
                   <p className="text-[10px] text-stone-400">
@@ -480,9 +473,7 @@ export const ContactFormSection = () => {
                 </div>
               </a>
               <div className="flex items-center gap-3 text-stone-500">
-                <div className="w-9 h-9 bg-amber-50 flex items-center justify-center shrink-0">
-                  <Clock size={16} className="text-amber-600" />
-                </div>
+                <img src="/icons/contact-hours.webp" alt="" width="48" height="48" loading="lazy" className="h-12 w-12 shrink-0 object-contain" />
                 <div>
                   <p className="text-sm font-semibold text-stone-700">
                     Mon – Sat, 9 AM – 6 PM
