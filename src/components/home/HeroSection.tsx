@@ -107,21 +107,21 @@ export const HeroSection = () => {
               className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4"
             >
               <Button
+                className="w-full sm:w-auto"
                 size="lg"
                 onClick={() => setIsQuoteOpen(true)}
-                className="w-full sm:w-auto bg-gradient-to-r from-amber-500 via-amber-600 to-amber-500 hover:from-amber-400 hover:to-amber-600 text-white font-bold tracking-wide text-base px-8 py-6 rounded-xl shadow-xl shadow-amber-950/40 hover:shadow-amber-500/30 border border-amber-400/40 transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
               >
                 Get a Project Quote
-                <ArrowRight className="ml-2 h-5 w-5" />
+                <ArrowRight />
               </Button>
 
               <Link to="/portfolio" className="w-full sm:w-auto">
                 <Button
+                  variant="onDark"
+                  className="w-full sm:w-auto"
                   size="lg"
-                  variant="outline"
-                  className="w-full sm:w-auto px-8 py-6 text-base font-bold border-white/40 bg-white/10 text-white hover:bg-white hover:text-stone-900 backdrop-blur-md transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
                 >
-                  <Play className="mr-2 h-4 w-4 fill-current" />
+                  <Play className="fill-current" />
                   View Completed Projects
                 </Button>
               </Link>

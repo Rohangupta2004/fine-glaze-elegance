@@ -70,10 +70,10 @@ export default function CurtainWallCostGuide() {
             <p className="text-lg text-white/80 mb-8">Planning a curtain wall for your commercial building? This comprehensive guide breaks down curtain wall costs in India — covering all system types, glass specifications, installation factors, and real pricing ranges based on Fine Glaze's extensive project experience in Pune and Mumbai.</p>
             <div className="flex gap-4">
               <Link to="/contact">
-                <Button size="lg" className="bg-amber-600 hover:bg-amber-700">Get Free Quote</Button>
+                <Button size="lg">Get Free Quote</Button>
               </Link>
               <Link to="/portfolio">
-                <Button size="lg" variant="outline">View Projects</Button>
+                <Button variant="onDark" size="lg">View Projects</Button>
               </Link>
             </div>
           </div>

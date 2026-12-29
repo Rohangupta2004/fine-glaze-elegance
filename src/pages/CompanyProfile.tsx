@@ -19,7 +19,7 @@ import {
   Check
 } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { QuoteModal } from "@/components/QuoteModal";
 import { PROFILE_SECTIONS } from "@/components/CompanyProfileViewerModal";
 import { useCompanyProfile } from "@/context/CompanyProfileContext";
@@ -147,27 +147,25 @@ export default function CompanyProfilePage() {
             <div className="flex flex-wrap items-center gap-2.5">
               <Button
                 onClick={() => openProfile(currentSlide, viewMode)}
-                className="bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-lg shadow-amber-500/20 gap-2 cursor-pointer"
               >
-                <Maximize2 className="w-4 h-4" />
+                <Maximize2 />
                 Fullscreen View
               </Button>
 
               <a
                 href={pdfUrl}
                 download="fine-glaze-company-profile.pdf"
-                className="inline-flex items-center gap-2 bg-stone-800 hover:bg-stone-700 text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl border border-stone-700 shadow-md transition-all active:scale-95 cursor-pointer"
+                className={buttonVariants({ variant: "onDark" })}
               >
                 <Download className="w-4 h-4 text-amber-400" />
                 Download PDF (7.3 MB)
               </a>
 
               <Button
-                variant="outline"
+                variant="onDark"
                 onClick={handleShare}
-                className="border-stone-700 bg-stone-900 text-stone-200 hover:bg-stone-800 text-xs sm:text-sm px-3.5 py-2.5 rounded-xl gap-2 cursor-pointer"
               >
-                {copied ? <Check className="w-4 h-4 text-emerald-400" /> : <Share2 className="w-4 h-4" />}
+                {copied ? <Check className="text-emerald-400" /> : <Share2 />}
                 {copied ? "Link Copied!" : "Share"}
               </Button>
             </div>
@@ -305,7 +303,7 @@ export default function CompanyProfilePage() {
                     <p className="text-stone-300">PDF document is ready for download or interactive preview.</p>
                     <a
                       href={pdfUrl}
-                      className="px-6 py-3 bg-amber-500 text-stone-950 font-bold rounded-xl"
+                      className={buttonVariants()}
                       download
                     >
                       Download PDF (7.3 MB)
@@ -374,14 +372,14 @@ export default function CompanyProfilePage() {
             </div>
             <div className="flex flex-wrap items-center gap-3">
               <Button
+                size="lg"
                 onClick={() => setIsQuoteOpen(true)}
-                className="bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold px-6 py-6 rounded-xl shadow-lg shadow-amber-500/20 text-sm cursor-pointer"
               >
-                Request Proposal <ArrowRight className="w-4 h-4 ml-1" />
+                Request Proposal <ArrowRight />
               </Button>
               <a
                 href="tel:+918369233566"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-stone-700 hover:bg-stone-800 text-white font-semibold text-sm transition-colors"
+                className={buttonVariants({ variant: "onDark", size: "lg" })}
               >
                 <PhoneCall className="w-4 h-4 text-amber-400" />
                 +91 8369233566

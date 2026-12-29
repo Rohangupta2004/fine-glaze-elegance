@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import { 
   Building2, 
   ShieldCheck, 
@@ -235,9 +236,11 @@ export default function FAQ() {
               </p>
             </div>
             <div className="flex flex-col sm:flex-row gap-4 w-full md:w-auto shrink-0">
-              <Button size="lg" className="bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl h-14 px-8 text-base">
-                <PhoneCall className="w-5 h-5 mr-2" />
-                Book Consultation
+              <Button size="lg" asChild>
+                <Link to="/contact">
+                  <PhoneCall />
+                  Book Consultation
+                </Link>
               </Button>
             </div>
           </div>

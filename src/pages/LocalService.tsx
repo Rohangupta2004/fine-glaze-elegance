@@ -1,3 +1,4 @@
+import { buttonVariants } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { ArrowRight, Phone } from "lucide-react";
 import SEO from "@/components/SEO";
@@ -43,7 +44,7 @@ const LocalService = ({ slug }: { slug: keyof typeof localServicePages }) => {
             <h1 className="text-3xl md:text-5xl font-bold leading-tight">{page.h1}</h1>
             <p className="mt-5 text-lg text-stone-300 leading-relaxed max-w-prose">{page.intro}</p>
             <div className="mt-8 flex flex-wrap gap-x-6 gap-y-4 items-center">
-              <Link to="/contact" className="rounded-lg bg-amber-600 px-6 py-3 font-semibold text-white hover:bg-amber-700">Request a quotation</Link>
+              <Link to="/contact" className={buttonVariants({ size: "lg" })}>Request a quotation</Link>
               <a href={telHref} className="inline-flex items-center gap-2 font-semibold text-stone-200 hover:text-white">
                 <Phone className="h-4 w-4" aria-hidden="true" /> {company.phone.mobileDisplay}
               </a>

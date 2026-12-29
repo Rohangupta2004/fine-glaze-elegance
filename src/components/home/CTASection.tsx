@@ -60,9 +60,9 @@ export const CTASection = () => {
           >
             {/* WhatsApp */}
             <Button
+              variant="light"
               asChild
               size="lg"
-              className="bg-white text-primary hover:bg-white/90 px-10 py-6 text-base font-semibold shadow-xl group active:scale-[0.97] transition-transform"
             >
               <a
                 href="https://wa.me/918369233566?text=Hello%20Fine%20Glaze%2C%20I%20would%20like%20to%20discuss%20a%20facade%20project."
@@ -70,19 +70,18 @@ export const CTASection = () => {
                 rel="noopener noreferrer"
               >
                 Get Instant Quote
-                <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
+                <ArrowRight />
               </a>
             </Button>
 
             {/* Call */}
             <Button
+              variant="onDark"
               asChild
               size="lg"
-              variant="outline"
-              className="bg-white text-slate-900 hover:bg-white/90 border-white px-10 py-6 text-base font-bold active:scale-[0.97] transition-transform"
             >
               <a href="tel:+918369233566">
-                <Phone className="mr-2 h-4 w-4" />
+                <Phone />
                 Call Expert
               </a>
             </Button>

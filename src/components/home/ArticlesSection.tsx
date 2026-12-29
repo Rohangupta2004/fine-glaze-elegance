@@ -36,9 +36,9 @@ export const ArticlesSection = () => {
           </motion.div>
           <motion.div variants={slideRight}>
             <Link to="/blog">
-              <Button variant="outline" className="group border-amber-500/30 hover:border-amber-600 hover:bg-amber-500/10 text-slate-800 dark:text-white font-semibold">
+              <Button variant="outline">
                 View All Articles
-                <ArrowRight className="ml-2 h-4 w-4 text-amber-600 transition-transform group-hover:translate-x-1" />
+                <ArrowRight className="text-amber-600" />
               </Button>
             </Link>
           </motion.div>

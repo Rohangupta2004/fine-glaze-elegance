@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { fadeUp, slideLeft, slideRight, stagger, viewport } from "@/hooks/useMotion";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
@@ -18,6 +18,9 @@ import {
   PhoneCall,
   Star,
   ArrowRight,
+  Phone,
+  Mail,
+  Clock,
 } from "lucide-react";
 import { toast } from "sonner";
 import { supabase, isSupabaseConfigured } from "@/lib/supabase";
@@ -193,6 +196,8 @@ export const ContactFormSection = () => {
                       to you within 1 business hour during working hours.
                     </p>
                     <Button
+                      variant="outline"
+                      className="mt-4"
                       onClick={() => {
                         setIsSubmitted(false);
                         setFormData({
@@ -204,8 +209,6 @@ export const ContactFormSection = () => {
                           preferCallback: false,
                         });
                       }}
-                      variant="outline"
-                      className="mt-4"
                     >
                       Send Another Message
                     </Button>
@@ -342,25 +345,27 @@ export const ContactFormSection = () => {
                     {/* Dual CTA — Send Enquiry + Call Now */}
                     <div className="flex flex-col sm:flex-row gap-3">
                       <Button
+                        size="lg"
+                        variant="dark"
+                        className="sm:flex-1"
                         type="submit"
                         disabled={isSubmitting}
-                        className="flex-1 bg-stone-900 hover:bg-amber-700 text-white py-5 text-sm font-semibold tracking-wide transition-colors duration-300"
                       >
                         {isSubmitting ? (
                           <>
-                            <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin mr-2" />
+                            <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
                             Sending...
                           </>
                         ) : (
                           <>
-                            <Send size={16} className="mr-2" />
+                            <Send size={16} />
                             Send Enquiry
                           </>
                         )}
                       </Button>
                       <a
                         href="tel:+918369233566"
-                        className="flex-1 inline-flex items-center justify-center gap-2 border-2 border-amber-600 text-amber-700 hover:bg-amber-50 py-3 text-sm font-semibold tracking-wide transition-colors duration-200"
+                        className={buttonVariants({ variant: "outline", size: "lg", className: "sm:flex-1" })}
                       >
                         <PhoneCall size={16} />
                         Call Now
@@ -452,7 +457,9 @@ export const ContactFormSection = () => {
                 href="tel:+918369233566"
                 className="flex items-center gap-3 text-stone-700 hover:text-amber-700 transition-colors group"
               >
-                <img src="/icons/contact-phone.webp" alt="" width="48" height="48" loading="lazy" className="h-12 w-12 shrink-0 object-contain" />
+                <div className="w-9 h-9 bg-amber-50 group-hover:bg-amber-100 flex items-center justify-center shrink-0 transition-colors">
+                  <Phone size={16} className="text-amber-600" />
+                </div>
                 <div>
                   <p className="text-sm font-semibold">+91 83692 33566</p>
                   <p className="text-[10px] text-stone-400">
@@ -464,7 +471,9 @@ export const ContactFormSection = () => {
                 href="mailto:info@fineglaze.com"
                 className="flex items-center gap-3 text-stone-700 hover:text-amber-700 transition-colors group"
               >
-                <img src="/icons/contact-email.webp" alt="" width="48" height="48" loading="lazy" className="h-12 w-12 shrink-0 object-contain" />
+                <div className="w-9 h-9 bg-amber-50 group-hover:bg-amber-100 flex items-center justify-center shrink-0 transition-colors">
+                  <Mail size={16} className="text-amber-600" />
+                </div>
                 <div>
                   <p className="text-sm font-semibold">info@fineglaze.com</p>
                   <p className="text-[10px] text-stone-400">
@@ -473,7 +482,9 @@ export const ContactFormSection = () => {
                 </div>
               </a>
               <div className="flex items-center gap-3 text-stone-500">
-                <img src="/icons/contact-hours.webp" alt="" width="48" height="48" loading="lazy" className="h-12 w-12 shrink-0 object-contain" />
+                <div className="w-9 h-9 bg-amber-50 flex items-center justify-center shrink-0">
+                  <Clock size={16} className="text-amber-600" />
+                </div>
                 <div>
                   <p className="text-sm font-semibold text-stone-700">
                     Mon – Sat, 9 AM – 6 PM

@@ -217,9 +217,10 @@ const ProjectDetail = () => {
               </p>
               <div className="space-y-2">
                 <Button
+                  variant="light"
+                  className="w-full"
                   asChild
                   size="sm"
-                  className="w-full bg-white text-primary hover:bg-white/90 font-semibold"
                 >
                   <a
                     href="https://wa.me/918369233566?text=Hello%20Fine%20Glaze%2C%20I%20saw%20your%20project%20portfolio%20and%20would%20like%20to%20discuss%20a%20similar%20facade%20project."
@@ -227,17 +228,17 @@ const ProjectDetail = () => {
                     rel="noopener noreferrer"
                   >
                     Request a Consultation
-                    <ArrowRight size={14} className="ml-1.5" />
+                    <ArrowRight size={14} />
                   </a>
                 </Button>
                 <Button
+                  variant="onDark"
+                  className="w-full"
                   asChild
                   size="sm"
-                  variant="outline"
-                  className="w-full bg-transparent border-white/30 text-white hover:bg-white/10 hover:text-white"
                 >
                   <a href="tel:+918369233566">
-                    <Phone size={13} className="mr-1.5" />
+                    <Phone size={13} />
                     +91 8369 233 566
                   </a>
                 </Button>

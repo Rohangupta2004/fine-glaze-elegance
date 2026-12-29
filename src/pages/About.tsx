@@ -1,3 +1,4 @@
+import { buttonVariants } from "@/components/ui/button";
 import { Layout } from "@/components/layout/Layout";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import { cn } from "@/lib/utils";
@@ -313,13 +314,13 @@ const About = () => {
           <div className="mt-10 flex flex-col sm:flex-row gap-3 justify-center">
             <Link
               to="/quality-safety"
-              className="inline-flex items-center justify-center rounded-lg bg-primary text-primary-foreground px-6 py-3 font-semibold hover:opacity-90"
+              className={buttonVariants({ size: "lg" })}
             >
               How we control quality &amp; safety
             </Link>
             <a
               href={telHref}
-              className="inline-flex items-center justify-center rounded-lg border border-border bg-card px-6 py-3 font-semibold hover:border-primary"
+              className={buttonVariants({ variant: "outline", size: "lg" })}
             >
               Call {company.phone.mobileDisplay}
             </a>

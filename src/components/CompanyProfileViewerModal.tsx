@@ -18,7 +18,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { useCompanyProfile } from "@/context/CompanyProfileContext";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 export const PROFILE_SECTIONS = [
@@ -301,7 +301,7 @@ export const CompanyProfileViewerModal: React.FC = () => {
           <a
             href={pdfUrl}
             download="fine-glaze-company-profile.pdf"
-            className="flex items-center gap-1.5 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-stone-950 font-bold px-2.5 sm:px-3 py-1.5 rounded-lg text-xs transition-all shadow-md active:scale-95 cursor-pointer"
+            className="flex items-center gap-1.5 bg-primary hover:bg-[hsl(27_65%_31%)] text-primary-foreground font-semibold px-2.5 sm:px-3 py-1.5 rounded text-xs transition-colors"
             title="Download PDF (7.3 MB)"
           >
             <Download className="w-3.5 h-3.5" />
@@ -389,7 +389,6 @@ export const CompanyProfileViewerModal: React.FC = () => {
                 <div className="flex gap-3">
                   <Button
                     onClick={() => setViewMode("slides")}
-                    className="bg-amber-500 text-stone-950 hover:bg-amber-400 font-bold"
                   >
                     Switch to Interactive Deck
                   </Button>
@@ -397,7 +396,7 @@ export const CompanyProfileViewerModal: React.FC = () => {
                     href={pdfUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-2 bg-stone-800 hover:bg-stone-700 rounded-lg text-sm font-semibold text-white border border-stone-700"
+                    className={buttonVariants({ variant: "onDark" })}
                   >
                     Open in New Tab <ExternalLink className="w-4 h-4" />
                   </a>

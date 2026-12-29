@@ -292,9 +292,10 @@ export function QuoteModal({
               </div>
 
               <Button
+                size="lg"
+                className="w-full"
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full bg-gradient-to-r from-amber-500 via-amber-600 to-amber-500 hover:from-amber-400 hover:to-amber-600 text-white h-12 rounded-xl font-bold text-sm tracking-wider uppercase gap-2 shadow-lg shadow-amber-900/20 border border-amber-400/40 transition-all duration-200 active:scale-[0.99] cursor-pointer"
               >
                 {isSubmitting ? (
                   "Submitting Specifications..."
@@ -331,9 +332,8 @@ export function QuoteModal({
               Your quote request for <strong>{formData.projectType}</strong> ({formData.city}) has been received. Our senior facade engineering team will review your specifications and contact you within <strong>2 business hours</strong>.
             </p>
             <Button
-              onClick={() => handleClose(false)}
               variant="outline"
-              className="px-8 font-bold border-stone-300"
+              onClick={() => handleClose(false)}
             >
               Close Window
             </Button>

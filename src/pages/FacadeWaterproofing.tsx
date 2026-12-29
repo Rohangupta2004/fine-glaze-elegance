@@ -72,10 +72,10 @@ export default function FacadeWaterproofing() {
             <p className="text-lg text-white/80 mb-8">Facade leakage is the most common complaint reported by building owners and facility managers in India. Fine Glaze specialises in facade waterproofing, leak diagnosis, and sealant remediation for curtain walls, structural glazing, ACP cladding, and aluminium window systems.</p>
             <div className="flex gap-4">
               <Link to="/contact">
-                <Button size="lg" className="bg-amber-600 hover:bg-amber-700">Get Free Quote</Button>
+                <Button size="lg">Get Free Quote</Button>
               </Link>
               <Link to="/portfolio">
-                <Button size="lg" variant="outline">View Projects</Button>
+                <Button variant="onDark" size="lg">View Projects</Button>
               </Link>
             </div>
           </div>

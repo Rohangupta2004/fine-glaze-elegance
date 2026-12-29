@@ -356,9 +356,8 @@ export default function ServiceDetail() {
             <Link to="/contact">
               <Button
                 size="lg"
-                className="bg-amber-600 hover:bg-amber-700 px-8 py-6 text-lg border-0 text-white"
               >
-                Consult an Engineer <ArrowRight size={18} className="ml-2" />
+                Consult an Engineer <ArrowRight size={18} />
               </Button>
             </Link>
           </div>
@@ -522,11 +521,11 @@ export default function ServiceDetail() {
                   <Link to="/contact">
                     <Button
                       variant="outline"
+                      className="w-full"
                       size="sm"
-                      className="w-full border-amber-300 text-amber-700 hover:bg-amber-50 group-hover:border-amber-500 transition-colors"
                     >
                       Get Quote for {type.name.split("(")[0].trim()}
-                      <ArrowRight size={14} className="ml-2" />
+                      <ArrowRight size={14} />
                     </Button>
                   </Link>
                 </div>
@@ -545,9 +544,9 @@ export default function ServiceDetail() {
               optimal system.
             </p>
             <Link to="/contact">
-              <Button className="bg-amber-600 hover:bg-amber-700 text-white px-8 py-5">
+              <Button size="lg">
                 Free Engineering Consultation{" "}
-                <ArrowRight size={16} className="ml-2" />
+                <ArrowRight size={16} />
               </Button>
             </Link>
           </div>
